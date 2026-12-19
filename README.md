@@ -2,6 +2,12 @@
 
 A full-stack computer vision and optical character recognition (ANPR) web platform built from scratch using **Python, FastAPI, OpenCV, NumPy, Tesseract OCR, Next.js, React, TypeScript, Tailwind CSS, Lucide Icons, and Recharts**.
 
+- **Live Production Website & API:** https://bharat-anpr-system.vercel.app
+- **Production Health Check:** https://bharat-anpr-system.vercel.app/health
+- **GitHub Repository:** https://github.com/pranayb654-hue/number-plate-detection-system
+
+> **Deployment Note:** Both the Next.js frontend and the Dockerized FastAPI + OpenCV + Tesseract 5.5.0 backend are deployed online via **Vercel Services (Container Runtime)** using `vercel.json` + `backend/Dockerfile.vercel` so both services share one HTTPS origin with zero CORS/proxy mismatch. A standalone `render.yaml` + `backend/Dockerfile` blueprint is also included for independent Render Docker deployment.
+
 Designed primarily for Indian vehicle registration formats (standard State/UT HSRP, commercial yellow, EV green, two-line plates, and Bharat `BH` series), while preserving complete transparency on OCR confidence, ambiguous character detection (`O/0`, `I/1`, `S/5`, `B/8`, `Z/2`), and classical contour-detection limitations.
 
 ---

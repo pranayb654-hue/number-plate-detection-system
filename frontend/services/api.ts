@@ -25,6 +25,47 @@ function resolveApiBaseUrl(): string {
 
 export const API_BASE_URL = resolveApiBaseUrl();
 
+const VERCEL_SAFE_UPLOAD_BYTES = 3.8 * 1024 * 1024;
+
+async function prepareUploadFile(file: File): Promise<File> {
+  if (
+    file.size <= VERCEL_SAFE_UPLOAD_BYTES ||
+    typeof document === "undefined" ||
+    typeof createImageBitmap === "undefined"
+  ) {
+    return file;
+  }
+
+  try {
+    const bitmap = await createImageBitmap(file);
+    const maxDim = 2048;
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const targetW = Math.max(1, Math.round(bitmap.width * scale));
+    const targetH = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return file;
+    }
+    ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+    bitmap.close();
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.9)
+    );
+    if (!blob || blob.size >= file.size) return file;
+
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
 async function parseErrorMessage(res: Response): Promise<string> {
   try {
     const data = await res.json();
@@ -70,8 +111,9 @@ export async function detectPlate(
   file: File,
   maxPlates = 5
 ): Promise<DetectResponse> {
+  const ready = await prepareUploadFile(file);
   const form = new FormData();
-  form.append("file", file);
+  form.append("file", ready);
   const res = await fetch(
     `${resolveApiBaseUrl()}/api/detect?detector=opencv_contour&max_plates=${maxPlates}`,
     {
@@ -88,7 +130,7 @@ export async function detectBatchPlates(
 ): Promise<BatchDetectResponse> {
   const form = new FormData();
   for (const file of files) {
-    form.append("files", file);
+    form.append("files", await prepareUploadFile(file));
   }
   const res = await fetch(
     `${resolveApiBaseUrl()}/api/detect/batch?detector=opencv_contour`,
@@ -104,8 +146,9 @@ export async function detectBatchPlates(
 export async function preprocessWorkspaceImage(
   file: File
 ): Promise<PreprocessWorkspaceResponse> {
+  const ready = await prepareUploadFile(file);
   const form = new FormData();
-  form.append("file", file);
+  form.append("file", ready);
   const res = await fetch(`${resolveApiBaseUrl()}/api/preprocess`, {
     method: "POST",
     body: form,
