@@ -1,0 +1,1610 @@
+{
+  "dataset_name": "Indian Number Plate OCR Crops (zenitsu09/indian-number-plate)",
+  "source": "Hugging Face (zenitsu09/indian-number-plate)",
+  "url": "https://huggingface.co/datasets/zenitsu09/indian-number-plate",
+  "raw_rows": 1709,
+  "deduplicated_eval_samples": 200,
+  "notes": "Contains cropped Indian license plate images with ground-truth registration strings (deduplicated across Roboflow augmentations).",
+  "records": [
+    {
+      "id": "zenitsu_0",
+      "image_path": "data/test/zenitsu09_crops/crop_0001_MH01DE2780.png",
+      "plate_text": "MH01DE2780",
+      "width": 147,
+      "height": 43,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_3",
+      "image_path": "data/test/zenitsu09_crops/crop_0002_MH03AR5549.png",
+      "plate_text": "MH03AR5549",
+      "width": 1357,
+      "height": 456,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_6",
+      "image_path": "data/test/zenitsu09_crops/crop_0003_MH12FU1014.png",
+      "plate_text": "MH12FU1014",
+      "width": 112,
+      "height": 25,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_9",
+      "image_path": "data/test/zenitsu09_crops/crop_0004_MH43AF5037.png",
+      "plate_text": "MH43AF5037",
+      "width": 120,
+      "height": 29,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_12",
+      "image_path": "data/test/zenitsu09_crops/crop_0005_MH43BU2401.png",
+      "plate_text": "MH43BU2401",
+      "width": 155,
+      "height": 36,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_14",
+      "image_path": "data/test/zenitsu09_crops/crop_0006_MH46BV0688.png",
+      "plate_text": "MH46BV0688",
+      "width": 293,
+      "height": 52,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_17",
+      "image_path": "data/test/zenitsu09_crops/crop_0007_MH43BP8173.png",
+      "plate_text": "MH43BP8173",
+      "width": 137,
+      "height": 39,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_20",
+      "image_path": "data/test/zenitsu09_crops/crop_0008_MH46AD5258.png",
+      "plate_text": "MH46AD5258",
+      "width": 132,
+      "height": 34,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_26",
+      "image_path": "data/test/zenitsu09_crops/crop_0009_MH46BF2342.png",
+      "plate_text": "MH46BF2342",
+      "width": 216,
+      "height": 42,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_29",
+      "image_path": "data/test/zenitsu09_crops/crop_0010_MH47N4570.png",
+      "plate_text": "MH47N4570",
+      "width": 151,
+      "height": 38,
+      "source_split": "plates"
+    },
+    {
+      "id": "zenitsu_51",
+      "image_path": "data/test/zenitsu09_crops/crop_0011_MH03DV2010.png",
+      "plate_text": "MH03DV2010",
+      "width": 131,
+      "height": 35,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_54",
+      "image_path": "data/test/zenitsu09_crops/crop_0012_MH02EK0837.png",
+      "plate_text": "MH02EK0837",
+      "width": 92,
+      "height": 32,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_56",
+      "image_path": "data/test/zenitsu09_crops/crop_0013_MH05DS8679.png",
+      "plate_text": "MH05DS8679",
+      "width": 372,
+      "height": 87,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_67",
+      "image_path": "data/test/zenitsu09_crops/crop_0014_MH43AR5466.png",
+      "plate_text": "MH43AR5466",
+      "width": 196,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_69",
+      "image_path": "data/test/zenitsu09_crops/crop_0015_MH43AL8464.png",
+      "plate_text": "MH43AL8464",
+      "width": 234,
+      "height": 68,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_73",
+      "image_path": "data/test/zenitsu09_crops/crop_0016_GJ15D0564.png",
+      "plate_text": "GJ15D0564",
+      "width": 719,
+      "height": 190,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_76",
+      "image_path": "data/test/zenitsu09_crops/crop_0017_DL3CCQ0107.png",
+      "plate_text": "DL3CCQ0107",
+      "width": 102,
+      "height": 32,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_83",
+      "image_path": "data/test/zenitsu09_crops/crop_0018_MH01AU0059.png",
+      "plate_text": "MH01AU0059",
+      "width": 161,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_85",
+      "image_path": "data/test/zenitsu09_crops/crop_0019_MH05EJ3005.png",
+      "plate_text": "MH05EJ3005",
+      "width": 665,
+      "height": 153,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_101",
+      "image_path": "data/test/zenitsu09_crops/crop_0020_MH47Y1124.png",
+      "plate_text": "MH47Y1124",
+      "width": 380,
+      "height": 108,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_117",
+      "image_path": "data/test/zenitsu09_crops/crop_0021_MH04EX7505.png",
+      "plate_text": "MH04EX7505",
+      "width": 148,
+      "height": 62,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_122",
+      "image_path": "data/test/zenitsu09_crops/crop_0022_MH01DB1477.png",
+      "plate_text": "MH01DB1477",
+      "width": 160,
+      "height": 37,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_125",
+      "image_path": "data/test/zenitsu09_crops/crop_0023_MH12RT1105.png",
+      "plate_text": "MH12RT1105",
+      "width": 83,
+      "height": 24,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_132",
+      "image_path": "data/test/zenitsu09_crops/crop_0024_MH02EZ2599.png",
+      "plate_text": "MH02EZ2599",
+      "width": 167,
+      "height": 52,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_133",
+      "image_path": "data/test/zenitsu09_crops/crop_0025_MH02BQ9628.png",
+      "plate_text": "MH02BQ9628",
+      "width": 134,
+      "height": 38,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_158",
+      "image_path": "data/test/zenitsu09_crops/crop_0026_MH02DQ0196.png",
+      "plate_text": "MH02DQ0196",
+      "width": 360,
+      "height": 206,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_167",
+      "image_path": "data/test/zenitsu09_crops/crop_0027_MH43BK9513.png",
+      "plate_text": "MH43BK9513",
+      "width": 243,
+      "height": 60,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_168",
+      "image_path": "data/test/zenitsu09_crops/crop_0028_MH47AV6753.png",
+      "plate_text": "MH47AV6753",
+      "width": 271,
+      "height": 145,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_180",
+      "image_path": "data/test/zenitsu09_crops/crop_0029_MH12FT9458.png",
+      "plate_text": "MH12FT9458",
+      "width": 134,
+      "height": 74,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_181",
+      "image_path": "data/test/zenitsu09_crops/crop_0030_MH04JL5547.png",
+      "plate_text": "MH04JL5547",
+      "width": 248,
+      "height": 173,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_188",
+      "image_path": "data/test/zenitsu09_crops/crop_0031_MH03BS4060.png",
+      "plate_text": "MH03BS4060",
+      "width": 158,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_204",
+      "image_path": "data/test/zenitsu09_crops/crop_0032_MH02WA8344.png",
+      "plate_text": "MH02WA8344",
+      "width": 118,
+      "height": 53,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_205",
+      "image_path": "data/test/zenitsu09_crops/crop_0033_MH04HM4154.png",
+      "plate_text": "MH04HM4154",
+      "width": 93,
+      "height": 28,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_210",
+      "image_path": "data/test/zenitsu09_crops/crop_0034_MH05DK1018.png",
+      "plate_text": "MH05DK1018",
+      "width": 111,
+      "height": 32,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_218",
+      "image_path": "data/test/zenitsu09_crops/crop_0035_MH03AT3856.png",
+      "plate_text": "MH03AT3856",
+      "width": 118,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_220",
+      "image_path": "data/test/zenitsu09_crops/crop_0036_MH03CB0229.png",
+      "plate_text": "MH03CB0229",
+      "width": 110,
+      "height": 41,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_221",
+      "image_path": "data/test/zenitsu09_crops/crop_0037_MH03AR7140.png",
+      "plate_text": "MH03AR7140",
+      "width": 124,
+      "height": 30,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_223",
+      "image_path": "data/test/zenitsu09_crops/crop_0038_MH04JM8262.png",
+      "plate_text": "MH04JM8262",
+      "width": 121,
+      "height": 48,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_225",
+      "image_path": "data/test/zenitsu09_crops/crop_0039_MH03DK2961.png",
+      "plate_text": "MH03DK2961",
+      "width": 107,
+      "height": 33,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_227",
+      "image_path": "data/test/zenitsu09_crops/crop_0040_MH03AF1911.png",
+      "plate_text": "MH03AF1911",
+      "width": 120,
+      "height": 46,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_228",
+      "image_path": "data/test/zenitsu09_crops/crop_0041_MH01AM9839.png",
+      "plate_text": "MH01AM9839",
+      "width": 152,
+      "height": 50,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_230",
+      "image_path": "data/test/zenitsu09_crops/crop_0042_MH02DZ9898.png",
+      "plate_text": "MH02DZ9898",
+      "width": 110,
+      "height": 35,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_232",
+      "image_path": "data/test/zenitsu09_crops/crop_0043_MH04JM3383.png",
+      "plate_text": "MH04JM3383",
+      "width": 186,
+      "height": 51,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_233",
+      "image_path": "data/test/zenitsu09_crops/crop_0044_MH01DB2561.png",
+      "plate_text": "MH01DB2561",
+      "width": 125,
+      "height": 32,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_235",
+      "image_path": "data/test/zenitsu09_crops/crop_0045_MH01BT4302.png",
+      "plate_text": "MH01BT4302",
+      "width": 316,
+      "height": 118,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_236",
+      "image_path": "data/test/zenitsu09_crops/crop_0046_MH01BM4824.png",
+      "plate_text": "MH01BM4824",
+      "width": 106,
+      "height": 35,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_239",
+      "image_path": "data/test/zenitsu09_crops/crop_0047_MH03DU5196.png",
+      "plate_text": "MH03DU5196",
+      "width": 97,
+      "height": 29,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_242",
+      "image_path": "data/test/zenitsu09_crops/crop_0048_MH01DK4867.png",
+      "plate_text": "MH01DK4867",
+      "width": 99,
+      "height": 24,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_243",
+      "image_path": "data/test/zenitsu09_crops/crop_0049_MH02CW8226.png",
+      "plate_text": "MH02CW8226",
+      "width": 283,
+      "height": 83,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_246",
+      "image_path": "data/test/zenitsu09_crops/crop_0050_MH02MA5324.png",
+      "plate_text": "MH02MA5324",
+      "width": 99,
+      "height": 30,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_254",
+      "image_path": "data/test/zenitsu09_crops/crop_0051_MH01AM5810.png",
+      "plate_text": "MH01AM5810",
+      "width": 162,
+      "height": 61,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_257",
+      "image_path": "data/test/zenitsu09_crops/crop_0052_MH01AX3070.png",
+      "plate_text": "MH01AX3070",
+      "width": 263,
+      "height": 60,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_262",
+      "image_path": "data/test/zenitsu09_crops/crop_0053_MH03CP1328.png",
+      "plate_text": "MH03CP1328",
+      "width": 129,
+      "height": 35,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_272",
+      "image_path": "data/test/zenitsu09_crops/crop_0054_MH01AM7014.png",
+      "plate_text": "MH01AM7014",
+      "width": 182,
+      "height": 64,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_286",
+      "image_path": "data/test/zenitsu09_crops/crop_0055_MH02BG9542.png",
+      "plate_text": "MH02BG9542",
+      "width": 290,
+      "height": 96,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_288",
+      "image_path": "data/test/zenitsu09_crops/crop_0056_GJ15CD0564.png",
+      "plate_text": "GJ15CD0564",
+      "width": 532,
+      "height": 142,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_294",
+      "image_path": "data/test/zenitsu09_crops/crop_0057_MH02EK4399.png",
+      "plate_text": "MH02EK4399",
+      "width": 97,
+      "height": 28,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_295",
+      "image_path": "data/test/zenitsu09_crops/crop_0058_MH01DP5662.png",
+      "plate_text": "MH01DP5662",
+      "width": 313,
+      "height": 73,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_296",
+      "image_path": "data/test/zenitsu09_crops/crop_0059_MH02EN6828.png",
+      "plate_text": "MH02EN6828",
+      "width": 144,
+      "height": 74,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_297",
+      "image_path": "data/test/zenitsu09_crops/crop_0060_DL8CN6308.png",
+      "plate_text": "DL8CN6308",
+      "width": 626,
+      "height": 155,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_305",
+      "image_path": "data/test/zenitsu09_crops/crop_0061_MH47Y0205.png",
+      "plate_text": "MH47Y0205",
+      "width": 400,
+      "height": 114,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_306",
+      "image_path": "data/test/zenitsu09_crops/crop_0062_MH02EU4884.png",
+      "plate_text": "MH02EU4884",
+      "width": 173,
+      "height": 54,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_312",
+      "image_path": "data/test/zenitsu09_crops/crop_0063_MH02EK5817.png",
+      "plate_text": "MH02EK5817",
+      "width": 109,
+      "height": 32,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_313",
+      "image_path": "data/test/zenitsu09_crops/crop_0064_MH02DN8718.png",
+      "plate_text": "MH02DN8718",
+      "width": 483,
+      "height": 133,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_314",
+      "image_path": "data/test/zenitsu09_crops/crop_0065_MH03DA4505.png",
+      "plate_text": "MH03DA4505",
+      "width": 199,
+      "height": 75,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_317",
+      "image_path": "data/test/zenitsu09_crops/crop_0066_MH02EP4454.png",
+      "plate_text": "MH02EP4454",
+      "width": 235,
+      "height": 79,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_319",
+      "image_path": "data/test/zenitsu09_crops/crop_0067_MH02EZ6482.png",
+      "plate_text": "MH02EZ6482",
+      "width": 155,
+      "height": 44,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_320",
+      "image_path": "data/test/zenitsu09_crops/crop_0068_MH03BS8519.png",
+      "plate_text": "MH03BS8519",
+      "width": 237,
+      "height": 70,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_321",
+      "image_path": "data/test/zenitsu09_crops/crop_0069_MH47AG4326.png",
+      "plate_text": "MH47AG4326",
+      "width": 656,
+      "height": 232,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_322",
+      "image_path": "data/test/zenitsu09_crops/crop_0070_MH02AQ2299.png",
+      "plate_text": "MH02AQ2299",
+      "width": 440,
+      "height": 139,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_325",
+      "image_path": "data/test/zenitsu09_crops/crop_0071_MH47N2829.png",
+      "plate_text": "MH47N2829",
+      "width": 355,
+      "height": 105,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_333",
+      "image_path": "data/test/zenitsu09_crops/crop_0072_MH02BT6482.png",
+      "plate_text": "MH02BT6482",
+      "width": 525,
+      "height": 179,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_340",
+      "image_path": "data/test/zenitsu09_crops/crop_0073_MH04HP6100.png",
+      "plate_text": "MH04HP6100",
+      "width": 404,
+      "height": 180,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_343",
+      "image_path": "data/test/zenitsu09_crops/crop_0074_MH01AV8814.png",
+      "plate_text": "MH01AV8814",
+      "width": 122,
+      "height": 36,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_366",
+      "image_path": "data/test/zenitsu09_crops/crop_0075_MH02BJ2456.png",
+      "plate_text": "MH02BJ2456",
+      "width": 286,
+      "height": 82,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_369",
+      "image_path": "data/test/zenitsu09_crops/crop_0076_MH02BR4503.png",
+      "plate_text": "MH02BR4503",
+      "width": 164,
+      "height": 49,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_370",
+      "image_path": "data/test/zenitsu09_crops/crop_0077_ME02EE4077.png",
+      "plate_text": "ME02EE4077",
+      "width": 119,
+      "height": 36,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_371",
+      "image_path": "data/test/zenitsu09_crops/crop_0078_MH02EE8407.png",
+      "plate_text": "MH02EE8407",
+      "width": 85,
+      "height": 26,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_384",
+      "image_path": "data/test/zenitsu09_crops/crop_0079_MH02CL4017.png",
+      "plate_text": "MH02CL4017",
+      "width": 70,
+      "height": 21,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_387",
+      "image_path": "data/test/zenitsu09_crops/crop_0080_MH14DX9938.png",
+      "plate_text": "MH14DX9938",
+      "width": 244,
+      "height": 67,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_407",
+      "image_path": "data/test/zenitsu09_crops/crop_0081_MH02EU4077.png",
+      "plate_text": "MH02EU4077",
+      "width": 140,
+      "height": 49,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_415",
+      "image_path": "data/test/zenitsu09_crops/crop_0082_MH01BD2186.png",
+      "plate_text": "MH01BD2186",
+      "width": 152,
+      "height": 48,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_417",
+      "image_path": "data/test/zenitsu09_crops/crop_0083_MH02ER9194.png",
+      "plate_text": "MH02ER9194",
+      "width": 186,
+      "height": 50,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_432",
+      "image_path": "data/test/zenitsu09_crops/crop_0084_MH14FS5229.png",
+      "plate_text": "MH14FS5229",
+      "width": 129,
+      "height": 40,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_433",
+      "image_path": "data/test/zenitsu09_crops/crop_0085_MH01CT1710.png",
+      "plate_text": "MH01CT1710",
+      "width": 414,
+      "height": 126,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_434",
+      "image_path": "data/test/zenitsu09_crops/crop_0086_MH14FM6930.png",
+      "plate_text": "MH14FM6930",
+      "width": 151,
+      "height": 54,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_435",
+      "image_path": "data/test/zenitsu09_crops/crop_0087_MH02EP5740.png",
+      "plate_text": "MH02EP5740",
+      "width": 125,
+      "height": 30,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_450",
+      "image_path": "data/test/zenitsu09_crops/crop_0088_GJ12FA0735.png",
+      "plate_text": "GJ12FA0735",
+      "width": 99,
+      "height": 28,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_451",
+      "image_path": "data/test/zenitsu09_crops/crop_0089_MH02DS3099.png",
+      "plate_text": "MH02DS3099",
+      "width": 212,
+      "height": 41,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_453",
+      "image_path": "data/test/zenitsu09_crops/crop_0090_MH04DW9020.png",
+      "plate_text": "MH04DW9020",
+      "width": 150,
+      "height": 78,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_460",
+      "image_path": "data/test/zenitsu09_crops/crop_0091_MH01CT9150.png",
+      "plate_text": "MH01CT9150",
+      "width": 73,
+      "height": 31,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_469",
+      "image_path": "data/test/zenitsu09_crops/crop_0092_MH01AH8495.png",
+      "plate_text": "MH01AH8495",
+      "width": 348,
+      "height": 130,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_476",
+      "image_path": "data/test/zenitsu09_crops/crop_0093_MH02AK5481.png",
+      "plate_text": "MH02AK5481",
+      "width": 384,
+      "height": 154,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_478",
+      "image_path": "data/test/zenitsu09_crops/crop_0094_MH01BU1852.png",
+      "plate_text": "MH01BU1852",
+      "width": 225,
+      "height": 116,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_484",
+      "image_path": "data/test/zenitsu09_crops/crop_0095_MH01AV7461.png",
+      "plate_text": "MH01AV7461",
+      "width": 227,
+      "height": 68,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_496",
+      "image_path": "data/test/zenitsu09_crops/crop_0096_MH02JA9655.png",
+      "plate_text": "MH02JA9655",
+      "width": 168,
+      "height": 196,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_497",
+      "image_path": "data/test/zenitsu09_crops/crop_0097_MH01JA8939.png",
+      "plate_text": "MH01JA8939",
+      "width": 335,
+      "height": 105,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_500",
+      "image_path": "data/test/zenitsu09_crops/crop_0098_MH01AX1113.png",
+      "plate_text": "MH01AX1113",
+      "width": 234,
+      "height": 97,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_502",
+      "image_path": "data/test/zenitsu09_crops/crop_0099_MH01AL9693.png",
+      "plate_text": "MH01AL9693",
+      "width": 308,
+      "height": 119,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_504",
+      "image_path": "data/test/zenitsu09_crops/crop_0100_MH04GM7982.png",
+      "plate_text": "MH04GM7982",
+      "width": 419,
+      "height": 139,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_509",
+      "image_path": "data/test/zenitsu09_crops/crop_0101_MH02DJ8952.png",
+      "plate_text": "MH02DJ8952",
+      "width": 113,
+      "height": 30,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_513",
+      "image_path": "data/test/zenitsu09_crops/crop_0102_MH02DW8021.png",
+      "plate_text": "MH02DW8021",
+      "width": 199,
+      "height": 52,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_524",
+      "image_path": "data/test/zenitsu09_crops/crop_0103_MH02DN6980.png",
+      "plate_text": "MH02DN6980",
+      "width": 668,
+      "height": 222,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_525",
+      "image_path": "data/test/zenitsu09_crops/crop_0104_MH01BY7658.png",
+      "plate_text": "MH01BY7658",
+      "width": 203,
+      "height": 60,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_527",
+      "image_path": "data/test/zenitsu09_crops/crop_0105_MH03CS6266.png",
+      "plate_text": "MH03CS6266",
+      "width": 354,
+      "height": 98,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_536",
+      "image_path": "data/test/zenitsu09_crops/crop_0106_MH01CV6333.png",
+      "plate_text": "MH01CV6333",
+      "width": 416,
+      "height": 119,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_547",
+      "image_path": "data/test/zenitsu09_crops/crop_0107_MH01CY6333.png",
+      "plate_text": "MH01CY6333",
+      "width": 610,
+      "height": 208,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_558",
+      "image_path": "data/test/zenitsu09_crops/crop_0108_MH02DS9365.png",
+      "plate_text": "MH02DS9365",
+      "width": 638,
+      "height": 184,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_574",
+      "image_path": "data/test/zenitsu09_crops/crop_0109_PB11AG0774.png",
+      "plate_text": "PB11AG0774",
+      "width": 109,
+      "height": 26,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_577",
+      "image_path": "data/test/zenitsu09_crops/crop_0110_MH06AZ3571.png",
+      "plate_text": "MH06AZ3571",
+      "width": 209,
+      "height": 48,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_579",
+      "image_path": "data/test/zenitsu09_crops/crop_0111_MH01BD1897.png",
+      "plate_text": "MH01BD1897",
+      "width": 669,
+      "height": 218,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_580",
+      "image_path": "data/test/zenitsu09_crops/crop_0112_MHD1CV9311.png",
+      "plate_text": "MHD1CV9311",
+      "width": 178,
+      "height": 41,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_601",
+      "image_path": "data/test/zenitsu09_crops/crop_0113_MH02CD3654.png",
+      "plate_text": "MH02CD3654",
+      "width": 102,
+      "height": 45,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_603",
+      "image_path": "data/test/zenitsu09_crops/crop_0114_MH02EE6842.png",
+      "plate_text": "MH02EE6842",
+      "width": 130,
+      "height": 41,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_606",
+      "image_path": "data/test/zenitsu09_crops/crop_0115_MH03AM3025.png",
+      "plate_text": "MH03AM3025",
+      "width": 131,
+      "height": 53,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_609",
+      "image_path": "data/test/zenitsu09_crops/crop_0116_MH12DG7144.png",
+      "plate_text": "MH12DG7144",
+      "width": 91,
+      "height": 29,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_610",
+      "image_path": "data/test/zenitsu09_crops/crop_0117_MH02CR4364.png",
+      "plate_text": "MH02CR4364",
+      "width": 130,
+      "height": 60,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_613",
+      "image_path": "data/test/zenitsu09_crops/crop_0118_MH01BG7161.png",
+      "plate_text": "MH01BG7161",
+      "width": 105,
+      "height": 38,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_619",
+      "image_path": "data/test/zenitsu09_crops/crop_0119_MH4705851.png",
+      "plate_text": "MH4705851",
+      "width": 103,
+      "height": 25,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_633",
+      "image_path": "data/test/zenitsu09_crops/crop_0120_MH47AZ8323.png",
+      "plate_text": "MH47AZ8323",
+      "width": 347,
+      "height": 137,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_634",
+      "image_path": "data/test/zenitsu09_crops/crop_0121_MH02EH1077.png",
+      "plate_text": "MH02EH1077",
+      "width": 119,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_636",
+      "image_path": "data/test/zenitsu09_crops/crop_0122_MH02CR8276.png",
+      "plate_text": "MH02CR8276",
+      "width": 65,
+      "height": 22,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_638",
+      "image_path": "data/test/zenitsu09_crops/crop_0123_MH01BT9066.png",
+      "plate_text": "MH01BT9066",
+      "width": 72,
+      "height": 20,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_643",
+      "image_path": "data/test/zenitsu09_crops/crop_0124_MH02FD6534.png",
+      "plate_text": "MH02FD6534",
+      "width": 104,
+      "height": 79,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_647",
+      "image_path": "data/test/zenitsu09_crops/crop_0125_MH47AU1306.png",
+      "plate_text": "MH47AU1306",
+      "width": 74,
+      "height": 21,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_649",
+      "image_path": "data/test/zenitsu09_crops/crop_0126_MH010PO323.png",
+      "plate_text": "MH010PO323",
+      "width": 92,
+      "height": 33,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_650",
+      "image_path": "data/test/zenitsu09_crops/crop_0127_MH01CR7388.png",
+      "plate_text": "MH01CR7388",
+      "width": 87,
+      "height": 28,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_655",
+      "image_path": "data/test/zenitsu09_crops/crop_0128_MH12SF3212.png",
+      "plate_text": "MH12SF3212",
+      "width": 96,
+      "height": 41,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_658",
+      "image_path": "data/test/zenitsu09_crops/crop_0129_MH02DS4676.png",
+      "plate_text": "MH02DS4676",
+      "width": 105,
+      "height": 36,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_659",
+      "image_path": "data/test/zenitsu09_crops/crop_0130_MH01BT0050.png",
+      "plate_text": "MH01BT0050",
+      "width": 150,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_664",
+      "image_path": "data/test/zenitsu09_crops/crop_0131_MH038C6247.png",
+      "plate_text": "MH038C6247",
+      "width": 112,
+      "height": 43,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_665",
+      "image_path": "data/test/zenitsu09_crops/crop_0132_MH02CD7733.png",
+      "plate_text": "MH02CD7733",
+      "width": 96,
+      "height": 33,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_667",
+      "image_path": "data/test/zenitsu09_crops/crop_0133_MH04CT3566.png",
+      "plate_text": "MH04CT3566",
+      "width": 85,
+      "height": 22,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_671",
+      "image_path": "data/test/zenitsu09_crops/crop_0134_MH01DT1917.png",
+      "plate_text": "MH01DT1917",
+      "width": 339,
+      "height": 78,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_677",
+      "image_path": "data/test/zenitsu09_crops/crop_0135_MH02FN2783.png",
+      "plate_text": "MH02FN2783",
+      "width": 695,
+      "height": 172,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_681",
+      "image_path": "data/test/zenitsu09_crops/crop_0136_MH48AW0091.png",
+      "plate_text": "MH48AW0091",
+      "width": 210,
+      "height": 80,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_691",
+      "image_path": "data/test/zenitsu09_crops/crop_0137_MH01CP2655.png",
+      "plate_text": "MH01CP2655",
+      "width": 470,
+      "height": 172,
+      "source_split": "plates1"
+    },
+    {
+      "id": "zenitsu_692",
+      "image_path": "data/test/zenitsu09_crops/crop_0138_KA19TR02.png",
+      "plate_text": "KA19TR02",
+      "width": 199,
+      "height": 50,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_693",
+      "image_path": "data/test/zenitsu09_crops/crop_0139_TN21AT0492.png",
+      "plate_text": "TN21AT0492",
+      "width": 108,
+      "height": 76,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_694",
+      "image_path": "data/test/zenitsu09_crops/crop_0140_RJ27TC0530.png",
+      "plate_text": "RJ27TC0530",
+      "width": 72,
+      "height": 25,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_695",
+      "image_path": "data/test/zenitsu09_crops/crop_0141_MH20CS9817.png",
+      "plate_text": "MH20CS9817",
+      "width": 189,
+      "height": 49,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_696",
+      "image_path": "data/test/zenitsu09_crops/crop_0142_KL05AK3300.png",
+      "plate_text": "KL05AK3300",
+      "width": 118,
+      "height": 34,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_697",
+      "image_path": "data/test/zenitsu09_crops/crop_0143_MP09CP9052.png",
+      "plate_text": "MP09CP9052",
+      "width": 130,
+      "height": 63,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_698",
+      "image_path": "data/test/zenitsu09_crops/crop_0144_TN43J0158.png",
+      "plate_text": "TN43J0158",
+      "width": 174,
+      "height": 82,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_699",
+      "image_path": "data/test/zenitsu09_crops/crop_0145_KA18P2987.png",
+      "plate_text": "KA18P2987",
+      "width": 513,
+      "height": 161,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_700",
+      "image_path": "data/test/zenitsu09_crops/crop_0146_MH12JC2813.png",
+      "plate_text": "MH12JC2813",
+      "width": 207,
+      "height": 50,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_701",
+      "image_path": "data/test/zenitsu09_crops/crop_0147_MH14DT8831.png",
+      "plate_text": "MH14DT8831",
+      "width": 314,
+      "height": 77,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_702",
+      "image_path": "data/test/zenitsu09_crops/crop_0148_UP50AS4535.png",
+      "plate_text": "UP50AS4535",
+      "width": 219,
+      "height": 60,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_704",
+      "image_path": "data/test/zenitsu09_crops/crop_0149_MH46X9996.png",
+      "plate_text": "MH46X9996",
+      "width": 140,
+      "height": 32,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_705",
+      "image_path": "data/test/zenitsu09_crops/crop_0150_TN21AT0480.png",
+      "plate_text": "TN21AT0480",
+      "width": 141,
+      "height": 51,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_706",
+      "image_path": "data/test/zenitsu09_crops/crop_0151_HR26CK8571.png",
+      "plate_text": "HR26CK8571",
+      "width": 105,
+      "height": 34,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_707",
+      "image_path": "data/test/zenitsu09_crops/crop_0152_TN21AT0479.png",
+      "plate_text": "TN21AT0479",
+      "width": 79,
+      "height": 30,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_708",
+      "image_path": "data/test/zenitsu09_crops/crop_0153_MH20BY3665.png",
+      "plate_text": "MH20BY3665",
+      "width": 139,
+      "height": 34,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_709",
+      "image_path": "data/test/zenitsu09_crops/crop_0154_TN52U1580.png",
+      "plate_text": "TN52U1580",
+      "width": 210,
+      "height": 52,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_710",
+      "image_path": "data/test/zenitsu09_crops/crop_0155_MH20CS1941.png",
+      "plate_text": "MH20CS1941",
+      "width": 211,
+      "height": 43,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_711",
+      "image_path": "data/test/zenitsu09_crops/crop_0156_TN59AQ1515.png",
+      "plate_text": "TN59AQ1515",
+      "width": 123,
+      "height": 39,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_712",
+      "image_path": "data/test/zenitsu09_crops/crop_0157_TN66U8215.png",
+      "plate_text": "TN66U8215",
+      "width": 349,
+      "height": 88,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_713",
+      "image_path": "data/test/zenitsu09_crops/crop_0158_HR26BR9044.png",
+      "plate_text": "HR26BR9044",
+      "width": 131,
+      "height": 38,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_714",
+      "image_path": "data/test/zenitsu09_crops/crop_0159_HR26DA5443.png",
+      "plate_text": "HR26DA5443",
+      "width": 88,
+      "height": 60,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_715",
+      "image_path": "data/test/zenitsu09_crops/crop_0160_HR26BP3543.png",
+      "plate_text": "HR26BP3543",
+      "width": 144,
+      "height": 37,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_716",
+      "image_path": "data/test/zenitsu09_crops/crop_0161_DL10CG4693.png",
+      "plate_text": "DL10CG4693",
+      "width": 223,
+      "height": 55,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_717",
+      "image_path": "data/test/zenitsu09_crops/crop_0162_KA01MA6989.png",
+      "plate_text": "KA01MA6989",
+      "width": 64,
+      "height": 29,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_718",
+      "image_path": "data/test/zenitsu09_crops/crop_0163_MH06AW8929.png",
+      "plate_text": "MH06AW8929",
+      "width": 170,
+      "height": 47,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_719",
+      "image_path": "data/test/zenitsu09_crops/crop_0164_HP896786.png",
+      "plate_text": "HP896786",
+      "width": 133,
+      "height": 77,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_721",
+      "image_path": "data/test/zenitsu09_crops/crop_0165_KA04MN3622.png",
+      "plate_text": "KA04MN3622",
+      "width": 171,
+      "height": 43,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_723",
+      "image_path": "data/test/zenitsu09_crops/crop_0166_KA42TC131011.png",
+      "plate_text": "KA42TC131011",
+      "width": 63,
+      "height": 36,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_724",
+      "image_path": "data/test/zenitsu09_crops/crop_0167_KL38F5008.png",
+      "plate_text": "KL38F5008",
+      "width": 1091,
+      "height": 471,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_725",
+      "image_path": "data/test/zenitsu09_crops/crop_0168_KL10AV6342.png",
+      "plate_text": "KL10AV6342",
+      "width": 523,
+      "height": 196,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_726",
+      "image_path": "data/test/zenitsu09_crops/crop_0169_TN07BV5200.png",
+      "plate_text": "TN07BV5200",
+      "width": 177,
+      "height": 48,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_728",
+      "image_path": "data/test/zenitsu09_crops/crop_0170_DL13S0155.png",
+      "plate_text": "DL13S0155",
+      "width": 64,
+      "height": 43,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_729",
+      "image_path": "data/test/zenitsu09_crops/crop_0171_KL09AL9405.png",
+      "plate_text": "KL09AL9405",
+      "width": 198,
+      "height": 46,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_730",
+      "image_path": "data/test/zenitsu09_crops/crop_0172_MH20BY4465.png",
+      "plate_text": "MH20BY4465",
+      "width": 77,
+      "height": 25,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_731",
+      "image_path": "data/test/zenitsu09_crops/crop_0173_TN37CR4019.png",
+      "plate_text": "TN37CR4019",
+      "width": 199,
+      "height": 98,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_732",
+      "image_path": "data/test/zenitsu09_crops/crop_0174_KA03AB3380.png",
+      "plate_text": "KA03AB3380",
+      "width": 164,
+      "height": 43,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_733",
+      "image_path": "data/test/zenitsu09_crops/crop_0175_TN19H3322.png",
+      "plate_text": "TN19H3322",
+      "width": 242,
+      "height": 55,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_734",
+      "image_path": "data/test/zenitsu09_crops/crop_0176_TERRANO.png",
+      "plate_text": "TERRANO",
+      "width": 213,
+      "height": 53,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_735",
+      "image_path": "data/test/zenitsu09_crops/crop_0177_TN45BA1065.png",
+      "plate_text": "TN45BA1065",
+      "width": 100,
+      "height": 25,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_736",
+      "image_path": "data/test/zenitsu09_crops/crop_0178_MH21V9926.png",
+      "plate_text": "MH21V9926",
+      "width": 122,
+      "height": 27,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_737",
+      "image_path": "data/test/zenitsu09_crops/crop_0179_KL20K7561.png",
+      "plate_text": "KL20K7561",
+      "width": 159,
+      "height": 51,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_738",
+      "image_path": "data/test/zenitsu09_crops/crop_0180_HR26CF5868.png",
+      "plate_text": "HR26CF5868",
+      "width": 65,
+      "height": 52,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_739",
+      "image_path": "data/test/zenitsu09_crops/crop_0181_TN21TC611.png",
+      "plate_text": "TN21TC611",
+      "width": 104,
+      "height": 48,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_740",
+      "image_path": "data/test/zenitsu09_crops/crop_0182_DL6CM6683.png",
+      "plate_text": "DL6CM6683",
+      "width": 138,
+      "height": 74,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_742",
+      "image_path": "data/test/zenitsu09_crops/crop_0183_DL14CTC0153.png",
+      "plate_text": "DL14CTC0153",
+      "width": 66,
+      "height": 38,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_743",
+      "image_path": "data/test/zenitsu09_crops/crop_0184_MH14EU3498.png",
+      "plate_text": "MH14EU3498",
+      "width": 217,
+      "height": 55,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_745",
+      "image_path": "data/test/zenitsu09_crops/crop_0185_KA05HS4495.png",
+      "plate_text": "KA05HS4495",
+      "width": 701,
+      "height": 355,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_747",
+      "image_path": "data/test/zenitsu09_crops/crop_0186_GJ07BR1336.png",
+      "plate_text": "GJ07BR1336",
+      "width": 234,
+      "height": 89,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_749",
+      "image_path": "data/test/zenitsu09_crops/crop_0187_DL12CG6648.png",
+      "plate_text": "DL12CG6648",
+      "width": 231,
+      "height": 58,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_750",
+      "image_path": "data/test/zenitsu09_crops/crop_0188_DL6CAB123X.png",
+      "plate_text": "DL6CAB123X",
+      "width": 248,
+      "height": 45,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_751",
+      "image_path": "data/test/zenitsu09_crops/crop_0189_W0BNP300.png",
+      "plate_text": "W0BNP300",
+      "width": 116,
+      "height": 30,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_752",
+      "image_path": "data/test/zenitsu09_crops/crop_0190_KL06H5834.png",
+      "plate_text": "KL06H5834",
+      "width": 253,
+      "height": 88,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_753",
+      "image_path": "data/test/zenitsu09_crops/crop_0191_MH20EU9991.png",
+      "plate_text": "MH20EU9991",
+      "width": 147,
+      "height": 75,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_754",
+      "image_path": "data/test/zenitsu09_crops/crop_0192_TN42R2697.png",
+      "plate_text": "TN42R2697",
+      "width": 249,
+      "height": 123,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_755",
+      "image_path": "data/test/zenitsu09_crops/crop_0193_HR26DA0471.png",
+      "plate_text": "HR26DA0471",
+      "width": 161,
+      "height": 47,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_756",
+      "image_path": "data/test/zenitsu09_crops/crop_0194_HR26TC7303.png",
+      "plate_text": "HR26TC7303",
+      "width": 99,
+      "height": 25,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_757",
+      "image_path": "data/test/zenitsu09_crops/crop_0195_HR51AY9099.png",
+      "plate_text": "HR51AY9099",
+      "width": 201,
+      "height": 41,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_758",
+      "image_path": "data/test/zenitsu09_crops/crop_0196_GJW115A1138.png",
+      "plate_text": "GJW115A1138",
+      "width": 183,
+      "height": 54,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_759",
+      "image_path": "data/test/zenitsu09_crops/crop_0197_DL3CAY9324.png",
+      "plate_text": "DL3CAY9324",
+      "width": 193,
+      "height": 47,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_760",
+      "image_path": "data/test/zenitsu09_crops/crop_0198_GJ05JH2501.png",
+      "plate_text": "GJ05JH2501",
+      "width": 128,
+      "height": 34,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_761",
+      "image_path": "data/test/zenitsu09_crops/crop_0199_WB06F9209.png",
+      "plate_text": "WB06F9209",
+      "width": 128,
+      "height": 34,
+      "source_split": "plates2"
+    },
+    {
+      "id": "zenitsu_763",
+      "image_path": "data/test/zenitsu09_crops/crop_0200_HR26U7501.png",
+      "plate_text": "HR26U7501",
+      "width": 223,
+      "height": 125,
+      "source_split": "plates2"
+    }
+  ]
+}

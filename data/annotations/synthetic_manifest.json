@@ -1,0 +1,188 @@
+{
+  "dataset_name": "Controlled Synthetic Indian Plate Test Fixtures",
+  "source": "Generated locally via Pillow/NumPy for deterministic unit & E2E testing",
+  "synthetic": true,
+  "notes": "Synthetic fixtures are strictly separated from real-world evaluation metrics.",
+  "total_images": 9,
+  "records": [
+    {
+      "id": "syn_01_hsrp_white_mh12de1433",
+      "scenario": "Standard White Private HSRP",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_01_hsrp_white_mh12de1433.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            325,
+            408,
+            635,
+            482
+          ],
+          "plate_text": "MH12DE1433"
+        }
+      ]
+    },
+    {
+      "id": "syn_02_commercial_yellow_dl1pa9021",
+      "scenario": "Commercial Yellow Plate",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_02_commercial_yellow_dl1pa9021.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            328,
+            409,
+            633,
+            481
+          ],
+          "plate_text": "DL1PA9021"
+        }
+      ]
+    },
+    {
+      "id": "syn_03_ev_green_ka05mj4821",
+      "scenario": "Electric Vehicle Green Plate",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_03_ev_green_ka05mj4821.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            325,
+            408,
+            635,
+            482
+          ],
+          "plate_text": "KA05MJ4821"
+        }
+      ]
+    },
+    {
+      "id": "syn_04_bh_series_22bh4512ab",
+      "scenario": "Bharat (BH) Series Plate",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_04_bh_series_22bh4512ab.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            323,
+            408,
+            638,
+            482
+          ],
+          "plate_text": "22BH4512AB"
+        }
+      ]
+    },
+    {
+      "id": "syn_05_tilted_perspective_tn09ck7734",
+      "scenario": "Tilted Perspective Plate (8 deg)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_05_tilted_perspective_tn09ck7734.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            324,
+            386,
+            647,
+            504
+          ],
+          "plate_text": "TN09CK7734"
+        }
+      ]
+    },
+    {
+      "id": "syn_06_low_light_gj01hr8850",
+      "scenario": "Low-Light Night Capture",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_06_low_light_gj01hr8850.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            328,
+            408,
+            633,
+            482
+          ],
+          "plate_text": "GJ01HR8850"
+        }
+      ]
+    },
+    {
+      "id": "syn_07_two_line_bike_ap39bm6412",
+      "scenario": "Two-Line Two-Wheeler Plate",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_07_two_line_bike_ap39bm6412.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            375,
+            384,
+            585,
+            506
+          ],
+          "plate_text": "AP39BM6412"
+        }
+      ]
+    },
+    {
+      "id": "syn_08_multi_plate_scene",
+      "scenario": "Multi-Plate Dual-Vehicle Scene",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_08_multi_plate_scene.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            140,
+            388,
+            400,
+            452
+          ],
+          "plate_text": "HR26DK8337"
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            560,
+            388,
+            820,
+            452
+          ],
+          "plate_text": "UP16AB9104"
+        }
+      ]
+    },
+    {
+      "id": "syn_09_negative_no_plate",
+      "scenario": "Negative Fixture (No License Plate)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_09_negative_no_plate.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": []
+    }
+  ]
+}

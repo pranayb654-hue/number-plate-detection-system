@@ -1,0 +1,481 @@
+{
+  "generated_at": "2026-12-19T13:51:12.155684+00:00",
+  "methodology": {
+    "detector": "OpenCV Multi-Cue Contour Localization (Blackhat/Tophat + Sobel-X + Canny + Adaptive)",
+    "ocr": "Tesseract 5 LSTM (--oem 1) with multi-variant preprocessing & Indian format scoring",
+    "disclaimer": "Real-world dataset results and synthetic test fixture results are strictly separated. Contour-based localization accuracy reflects classical CV heuristics without deep object detectors."
+  },
+  "real_world_vehicle_detection": {
+    "available": true,
+    "dataset_name": "Datacluster Labs Indian Number Plates Dataset (Sample)",
+    "source": "Hugging Face (Dataclusterlabspvtltd/indian-number-plates-dataset)",
+    "url": "https://huggingface.co/datasets/Dataclusterlabspvtltd/indian-number-plates-dataset",
+    "license": "CC BY-NC-ND 4.0",
+    "is_synthetic": false,
+    "total_images_evaluated": 47,
+    "failed_images": 0,
+    "iou_threshold": 0.5,
+    "average_processing_time_ms": 1814.52,
+    "detection_metrics": {
+      "true_positives": 21,
+      "false_positives": 67,
+      "false_negatives": 31,
+      "precision": 0.2386,
+      "recall": 0.4038,
+      "f1_score": 0.3,
+      "mean_iou": 0.7682,
+      "detection_success_rate": 0.4468
+    },
+    "ocr_end_to_end_metrics": {
+      "evaluated_samples": 8,
+      "exact_matches": 2,
+      "exact_match_accuracy": 0.25,
+      "character_accuracy": 0.5769,
+      "character_error_rate": 0.4231,
+      "word_error_rate": 0.75
+    },
+    "ocr_gt_crop_metrics": {
+      "evaluated_samples": 25,
+      "exact_matches": 4,
+      "exact_match_accuracy": 0.16,
+      "character_accuracy": 0.3853,
+      "character_error_rate": 0.6147,
+      "word_error_rate": 0.84
+    },
+    "sample_predictions": [
+      {
+        "id": "image_0001",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 323.3
+      },
+      {
+        "id": "image_0002",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 527.72
+      },
+      {
+        "id": "image_0003",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.8262,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 325.73
+      },
+      {
+        "id": "image_0004",
+        "gt_boxes": 1,
+        "pred_boxes": 4,
+        "tp": 1,
+        "best_iou": 0.8123,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 523.02
+      },
+      {
+        "id": "image_0005",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.8424,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 494.12
+      },
+      {
+        "id": "image_0006",
+        "gt_boxes": 1,
+        "pred_boxes": 2,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 456.55
+      },
+      {
+        "id": "image_0007",
+        "gt_boxes": 1,
+        "pred_boxes": 2,
+        "tp": 1,
+        "best_iou": 0.7326,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 551.4
+      },
+      {
+        "id": "image_0008",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 505.2
+      },
+      {
+        "id": "image_0009",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.682,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 527.13
+      },
+      {
+        "id": "image_0010",
+        "gt_boxes": 1,
+        "pred_boxes": 5,
+        "tp": 1,
+        "best_iou": 0.5816,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 904.81
+      },
+      {
+        "id": "image_0011",
+        "gt_boxes": 1,
+        "pred_boxes": 3,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 396.76
+      },
+      {
+        "id": "image_0012",
+        "gt_boxes": 1,
+        "pred_boxes": 2,
+        "tp": 1,
+        "best_iou": 0.5794,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 867.47
+      },
+      {
+        "id": "image_0013",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 472.44
+      },
+      {
+        "id": "image_0014",
+        "gt_boxes": 1,
+        "pred_boxes": 4,
+        "tp": 1,
+        "best_iou": 0.6699,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 392.28
+      },
+      {
+        "id": "image_0015",
+        "gt_boxes": 1,
+        "pred_boxes": 2,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 353.39
+      }
+    ]
+  },
+  "real_world_cropped_ocr": {
+    "available": true,
+    "dataset_name": "Indian Number Plate OCR Crops (zenitsu09/indian-number-plate)",
+    "source": "Hugging Face (zenitsu09/indian-number-plate)",
+    "url": "https://huggingface.co/datasets/zenitsu09/indian-number-plate",
+    "is_synthetic": false,
+    "average_ocr_time_ms": 1695.95,
+    "ocr_metrics": {
+      "evaluated_samples": 100,
+      "exact_matches": 12,
+      "exact_match_accuracy": 0.12,
+      "character_accuracy": 0.5473,
+      "character_error_rate": 0.4527,
+      "word_error_rate": 0.88
+    },
+    "sample_predictions": [
+      {
+        "id": "zenitsu_0",
+        "ground_truth": "MH01DE2780",
+        "predicted": "EO8",
+        "exact_match": false,
+        "confidence": 50.67,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1613.68
+      },
+      {
+        "id": "zenitsu_3",
+        "ground_truth": "MH03AR5549",
+        "predicted": "MHOSAR554S",
+        "exact_match": false,
+        "confidence": 54.8,
+        "best_variant": "grayscale_upscaled",
+        "latency_ms": 3648.76
+      },
+      {
+        "id": "zenitsu_6",
+        "ground_truth": "MH12FU1014",
+        "predicted": "WAIGFU1014",
+        "exact_match": false,
+        "confidence": 52.4,
+        "best_variant": "morph_cleaned",
+        "latency_ms": 1921.5
+      },
+      {
+        "id": "zenitsu_9",
+        "ground_truth": "MH43AF5037",
+        "predicted": "MH23AF037",
+        "exact_match": false,
+        "confidence": 76.78,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1738.81
+      },
+      {
+        "id": "zenitsu_12",
+        "ground_truth": "MH43BU2401",
+        "predicted": "MHLIBU2L04",
+        "exact_match": false,
+        "confidence": 0.0,
+        "best_variant": "otsu_binary_wl",
+        "latency_ms": 1753.82
+      },
+      {
+        "id": "zenitsu_14",
+        "ground_truth": "MH46BV0688",
+        "predicted": "HH46BV0688",
+        "exact_match": false,
+        "confidence": 63.0,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1841.62
+      },
+      {
+        "id": "zenitsu_17",
+        "ground_truth": "MH43BP8173",
+        "predicted": "WHL38P8173",
+        "exact_match": false,
+        "confidence": 0.0,
+        "best_variant": "otsu_binary_wl",
+        "latency_ms": 1793.95
+      },
+      {
+        "id": "zenitsu_20",
+        "ground_truth": "MH46AD5258",
+        "predicted": "MHA6AD5258",
+        "exact_match": false,
+        "confidence": 53.0,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1494.45
+      },
+      {
+        "id": "zenitsu_26",
+        "ground_truth": "MH46BF2342",
+        "predicted": "MH46BF2342",
+        "exact_match": true,
+        "confidence": 82.8,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1533.58
+      },
+      {
+        "id": "zenitsu_29",
+        "ground_truth": "MH47N4570",
+        "predicted": "MH47N4570",
+        "exact_match": true,
+        "confidence": 65.33,
+        "best_variant": "morph_cleaned",
+        "latency_ms": 1436.03
+      },
+      {
+        "id": "zenitsu_51",
+        "ground_truth": "MH03DV2010",
+        "predicted": "K03092010",
+        "exact_match": false,
+        "confidence": 0.0,
+        "best_variant": "otsu_binary_wl",
+        "latency_ms": 1216.22
+      },
+      {
+        "id": "zenitsu_54",
+        "ground_truth": "MH02EK0837",
+        "predicted": "MHO2EK0837",
+        "exact_match": false,
+        "confidence": 40.0,
+        "best_variant": "morph_cleaned",
+        "latency_ms": 1358.15
+      },
+      {
+        "id": "zenitsu_56",
+        "ground_truth": "MH05DS8679",
+        "predicted": "PMH050S8679",
+        "exact_match": false,
+        "confidence": 0.0,
+        "best_variant": "otsu_binary_wl",
+        "latency_ms": 1319.61
+      },
+      {
+        "id": "zenitsu_67",
+        "ground_truth": "MH43AR5466",
+        "predicted": "MN29AN9CD",
+        "exact_match": false,
+        "confidence": 0.0,
+        "best_variant": "otsu_binary_wl",
+        "latency_ms": 1356.17
+      },
+      {
+        "id": "zenitsu_69",
+        "ground_truth": "MH43AL8464",
+        "predicted": "AMDANTBENE",
+        "exact_match": false,
+        "confidence": 39.8,
+        "best_variant": "otsu_binary",
+        "latency_ms": 1575.6
+      }
+    ]
+  },
+  "synthetic_test_fixtures": {
+    "available": true,
+    "dataset_name": "Controlled Synthetic Indian Plate Test Fixtures",
+    "source": "Generated locally via Pillow/NumPy for deterministic unit & E2E testing",
+    "url": null,
+    "license": null,
+    "is_synthetic": true,
+    "total_images_evaluated": 9,
+    "failed_images": 0,
+    "iou_threshold": 0.5,
+    "average_processing_time_ms": 1853.54,
+    "detection_metrics": {
+      "true_positives": 8,
+      "false_positives": 2,
+      "false_negatives": 1,
+      "precision": 0.8,
+      "recall": 0.8889,
+      "f1_score": 0.8421,
+      "mean_iou": 0.8814,
+      "detection_success_rate": 0.875
+    },
+    "ocr_end_to_end_metrics": {
+      "evaluated_samples": 8,
+      "exact_matches": 6,
+      "exact_match_accuracy": 0.75,
+      "character_accuracy": 0.8608,
+      "character_error_rate": 0.1392,
+      "word_error_rate": 0.25
+    },
+    "ocr_gt_crop_metrics": {
+      "evaluated_samples": 9,
+      "exact_matches": 7,
+      "exact_match_accuracy": 0.7778,
+      "character_accuracy": 0.9438,
+      "character_error_rate": 0.0562,
+      "word_error_rate": 0.2222
+    },
+    "sample_predictions": [
+      {
+        "id": "syn_01_hsrp_white_mh12de1433",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.7934,
+        "gt_text": "MH12DE1433",
+        "pred_text": "MH12DE1433",
+        "latency_ms": 1309.79
+      },
+      {
+        "id": "syn_02_commercial_yellow_dl1pa9021",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.7764,
+        "gt_text": "DL1PA9021",
+        "pred_text": "DL1PA9021",
+        "latency_ms": 1438.5
+      },
+      {
+        "id": "syn_03_ev_green_ka05mj4821",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.7387,
+        "gt_text": "KA05MJ4821",
+        "pred_text": "EE",
+        "latency_ms": 2858.78
+      },
+      {
+        "id": "syn_04_bh_series_22bh4512ab",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.9804,
+        "gt_text": "22BH4512AB",
+        "pred_text": "22BH4512AB",
+        "latency_ms": 1967.26
+      },
+      {
+        "id": "syn_05_tilted_perspective_tn09ck7734",
+        "gt_boxes": 1,
+        "pred_boxes": 2,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "TN09CK7734",
+        "pred_text": "",
+        "latency_ms": 2203.84
+      },
+      {
+        "id": "syn_06_low_light_gj01hr8850",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.7798,
+        "gt_text": "GJ01HR8850",
+        "pred_text": "GJO1HR8850",
+        "latency_ms": 1865.79
+      },
+      {
+        "id": "syn_07_two_line_bike_ap39bm6412",
+        "gt_boxes": 1,
+        "pred_boxes": 1,
+        "tp": 1,
+        "best_iou": 0.9825,
+        "gt_text": "AP39BM6412",
+        "pred_text": "AP39BM6412",
+        "latency_ms": 1675.57
+      },
+      {
+        "id": "syn_08_multi_plate_scene",
+        "gt_boxes": 2,
+        "pred_boxes": 2,
+        "tp": 2,
+        "best_iou": 1.0,
+        "gt_text": "HR26DK8337",
+        "pred_text": "UP16AB9104",
+        "latency_ms": 3264.84
+      },
+      {
+        "id": "syn_09_negative_no_plate",
+        "gt_boxes": 0,
+        "pred_boxes": 0,
+        "tp": 0,
+        "best_iou": 0.0,
+        "gt_text": "",
+        "pred_text": "",
+        "latency_ms": 97.47
+      }
+    ]
+  }
+}

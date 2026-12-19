@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/playwright-report/
+frontend/test-results/
+.vercel/
+
+# Environment variables
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Temporary uploads / caches & large/NC-ND raw datasets (see data/DATASET.md)
+*.tmp
+*.log
+tmp/
+uploads/
+data/raw/datacluster_sample/
+data/raw/zenitsu09/
+data/test/zenitsu09_crops/
+data/processed/*.jpg
+data/processed/*.png
+!data/processed/.gitkeep
+!data/raw/.gitkeep
+!data/test/.gitkeep
+!data/annotations/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

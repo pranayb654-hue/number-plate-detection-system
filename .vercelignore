@@ -1,0 +1,16 @@
+.venv/
+venv/
+.git/
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+data/raw/
+data/test/
+data/annotations/
+docs/screenshots/
+notebooks/
+__pycache__/
+*.pyc
+.pytest_cache/

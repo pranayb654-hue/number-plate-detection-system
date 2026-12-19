@@ -1,0 +1,959 @@
+{
+  "dataset_name": "Datacluster Labs Indian Number Plates Dataset (Sample)",
+  "source": "Hugging Face (Dataclusterlabspvtltd/indian-number-plates-dataset)",
+  "url": "https://huggingface.co/datasets/Dataclusterlabspvtltd/indian-number-plates-dataset",
+  "license": "CC BY-NC-ND 4.0",
+  "total_images": 47,
+  "total_boxes": 52,
+  "boxes_with_text_gt": 25,
+  "records": [
+    {
+      "id": "image_0001",
+      "image_path": "data/raw/datacluster_sample/images/image_0001.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            382.75,
+            1106.9,
+            1147.75,
+            1718.95
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0002",
+      "image_path": "data/raw/datacluster_sample/images/image_0002.jpg",
+      "width": 1968,
+      "height": 4144,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            860.92,
+            1210.57,
+            1573.17,
+            1501.94
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0003",
+      "image_path": "data/raw/datacluster_sample/images/image_0003.jpg",
+      "width": 1440,
+      "height": 2560,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            248.0,
+            992.0,
+            1308.0,
+            1604.0
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0004",
+      "image_path": "data/raw/datacluster_sample/images/image_0004.jpg",
+      "width": 4000,
+      "height": 3000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1329.53,
+            1687.66,
+            2388.91,
+            1978.3
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0005",
+      "image_path": "data/raw/datacluster_sample/images/image_0005.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            943.75,
+            1012.5,
+            1825.0,
+            1343.75
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0006",
+      "image_path": "data/raw/datacluster_sample/images/image_0006.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            900.0,
+            1337.5,
+            1687.5,
+            1625.0
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0007",
+      "image_path": "data/raw/datacluster_sample/images/image_0007.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            868.75,
+            1000.0,
+            2250.0,
+            1912.5
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0008",
+      "image_path": "data/raw/datacluster_sample/images/image_0008.jpg",
+      "width": 3024,
+      "height": 4032,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            964.1,
+            1354.66,
+            1946.86,
+            1568.9
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0009",
+      "image_path": "data/raw/datacluster_sample/images/image_0009.jpg",
+      "width": 1968,
+      "height": 4144,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            776.74,
+            2706.29,
+            1268.84,
+            2887.59
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0010",
+      "image_path": "data/raw/datacluster_sample/images/image_0010.jpg",
+      "width": 3120,
+      "height": 4160,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1118.05,
+            2015.05,
+            1930.55,
+            2340.05
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0011",
+      "image_path": "data/raw/datacluster_sample/images/image_0011.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            321.55,
+            1004.95,
+            2157.55,
+            1877.05
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0012",
+      "image_path": "data/raw/datacluster_sample/images/image_0012.jpg",
+      "width": 3120,
+      "height": 4160,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1813.55,
+            3003.05,
+            2580.55,
+            3237.05
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0013",
+      "image_path": "data/raw/datacluster_sample/images/image_0013.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            912.5,
+            1306.25,
+            2393.75,
+            2306.25
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0014",
+      "image_path": "data/raw/datacluster_sample/images/image_0014.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            826.45,
+            1203.85,
+            1581.25,
+            1525.15
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0015",
+      "image_path": "data/raw/datacluster_sample/images/image_0015.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            709.15,
+            1285.45,
+            1407.85,
+            1922.95
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0016",
+      "image_path": "data/raw/datacluster_sample/images/image_0016.jpg",
+      "width": 3456,
+      "height": 4608,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            799.4,
+            1958.6,
+            2440.96,
+            3024.16
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0017",
+      "image_path": "data/raw/datacluster_sample/images/image_0017.jpg",
+      "width": 3024,
+      "height": 4032,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            850.66,
+            1310.56,
+            2463.46,
+            2249.26
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0018",
+      "image_path": "data/raw/datacluster_sample/images/image_0018.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            688.75,
+            1066.15,
+            1698.55,
+            1642.45
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0019",
+      "image_path": "data/raw/datacluster_sample/images/image_0019.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1246.25,
+            1452.5,
+            2083.7,
+            1721.25
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0020",
+      "image_path": "data/raw/datacluster_sample/images/image_0020.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            535.75,
+            1117.15,
+            1530.25,
+            1652.65
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0021",
+      "image_path": "data/raw/datacluster_sample/images/image_0021.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            326.65,
+            806.05,
+            2009.65,
+            1683.25
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0022",
+      "image_path": "data/raw/datacluster_sample/images/image_0022.jpg",
+      "width": 4000,
+      "height": 3000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            96.72,
+            1134.53,
+            2838.9,
+            3000.0
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0023",
+      "image_path": "data/raw/datacluster_sample/images/image_0023.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            500.05,
+            1489.45,
+            2137.15,
+            2070.8
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0024",
+      "image_path": "data/raw/datacluster_sample/images/image_0024.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            979.45,
+            734.65,
+            1627.15,
+            1091.65
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0025",
+      "image_path": "data/raw/datacluster_sample/images/image_0025.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            868.75,
+            575.0,
+            2968.75,
+            1787.5
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0026",
+      "image_path": "data/raw/datacluster_sample/images/image_0026.jpg",
+      "width": 1968,
+      "height": 3071,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            499.34,
+            1832.82,
+            969.58,
+            1967.18
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0027",
+      "image_path": "data/raw/datacluster_sample/images/image_0027.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            382.75,
+            1061.05,
+            2091.25,
+            1851.55
+          ],
+          "plate_text": "",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0028",
+      "image_path": "data/raw/datacluster_sample/images/image_0028.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            998.08,
+            1787.13,
+            1064.25,
+            1834.32
+          ],
+          "plate_text": "KL34A465",
+          "rotation": 0.0
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            742.9,
+            1699.15,
+            773.41,
+            1753.01
+          ],
+          "plate_text": "KL34A465",
+          "rotation": 0.0
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            561.12,
+            1632.93,
+            614.16,
+            1655.21
+          ],
+          "plate_text": "KL34F",
+          "rotation": 0.0
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            1755.62,
+            1682.02,
+            1876.67,
+            1726.27
+          ],
+          "plate_text": "KL35F4337",
+          "rotation": 0.0
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            1944.28,
+            2289.08,
+            2356.6,
+            2507.0
+          ],
+          "plate_text": "KL35H5834",
+          "rotation": 0.0
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            143.3,
+            1784.47,
+            219.27,
+            1832.83
+          ],
+          "plate_text": "KL03S6894",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0029",
+      "image_path": "data/raw/datacluster_sample/images/image_0029.jpg",
+      "width": 3024,
+      "height": 4032,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            234.5,
+            1359.54,
+            506.53,
+            1487.8
+          ],
+          "plate_text": "UP84AE9889",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0030",
+      "image_path": "data/raw/datacluster_sample/images/image_0030.jpg",
+      "width": 2880,
+      "height": 3840,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1116.03,
+            1979.08,
+            1214.18,
+            2011.6
+          ],
+          "plate_text": "GJ01DY6855",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0031",
+      "image_path": "data/raw/datacluster_sample/images/image_0031.jpg",
+      "width": 4160,
+      "height": 3120,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            2437.4,
+            2474.58,
+            2744.63,
+            2576.34
+          ],
+          "plate_text": "KL498262",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0032",
+      "image_path": "data/raw/datacluster_sample/images/image_0032.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            847.65,
+            771.5,
+            1525.69,
+            977.86
+          ],
+          "plate_text": "WB42AX7446",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0033",
+      "image_path": "data/raw/datacluster_sample/images/image_0033.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            904.26,
+            1149.07,
+            1326.5,
+            1246.31
+          ],
+          "plate_text": "MP07L7524",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0034",
+      "image_path": "data/raw/datacluster_sample/images/image_0034.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            604.23,
+            1360.35,
+            2697.34,
+            1934.74
+          ],
+          "plate_text": "MP04PA0434",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0035",
+      "image_path": "data/raw/datacluster_sample/images/image_0035.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1487.12,
+            1144.3,
+            1647.2,
+            1228.98
+          ],
+          "plate_text": "RJ11GB1829",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0036",
+      "image_path": "data/raw/datacluster_sample/images/image_0036.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            869.98,
+            1547.6,
+            1376.1,
+            1684.9
+          ],
+          "plate_text": "KL41L7001",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0037",
+      "image_path": "data/raw/datacluster_sample/images/image_0037.jpg",
+      "width": 3120,
+      "height": 4160,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1184.92,
+            1753.32,
+            2084.1,
+            2301.6
+          ],
+          "plate_text": "TN58D5353",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0038",
+      "image_path": "data/raw/datacluster_sample/images/image_0038.jpg",
+      "width": 3024,
+      "height": 4032,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1365.3,
+            1767.08,
+            1822.1,
+            2018.8
+          ],
+          "plate_text": "KL07BX7197",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0039",
+      "image_path": "data/raw/datacluster_sample/images/image_0039.jpg",
+      "width": 3008,
+      "height": 4016,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            422.65,
+            823.01,
+            2505.43,
+            1905.5
+          ],
+          "plate_text": "UP84AE6664",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0040",
+      "image_path": "data/raw/datacluster_sample/images/image_0040.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1186.33,
+            1359.07,
+            1734.4,
+            1766.62
+          ],
+          "plate_text": "KL10AG7249",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0041",
+      "image_path": "data/raw/datacluster_sample/images/image_0041.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            938.59,
+            874.96,
+            1247.9,
+            1079.3
+          ],
+          "plate_text": "TN58AP5280",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0042",
+      "image_path": "data/raw/datacluster_sample/images/image_0042.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1102.5,
+            1558.6,
+            1464.8,
+            1665.6
+          ],
+          "plate_text": "DL3CD1210",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0043",
+      "image_path": "data/raw/datacluster_sample/images/image_0043.jpg",
+      "width": 2448,
+      "height": 3264,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            508.11,
+            989.6,
+            1776.1,
+            1342.6
+          ],
+          "plate_text": "RJ11GB8850",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0044",
+      "image_path": "data/raw/datacluster_sample/images/image_0044.jpg",
+      "width": 3000,
+      "height": 4000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1099.21,
+            2402.19,
+            1499.9,
+            2584.8
+          ],
+          "plate_text": "MP13GA9462",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0045",
+      "image_path": "data/raw/datacluster_sample/images/image_0045.jpg",
+      "width": 1920,
+      "height": 4160,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1585.0,
+            2035.96,
+            1842.81,
+            2110.7
+          ],
+          "plate_text": "KA09C2763",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0046",
+      "image_path": "data/raw/datacluster_sample/images/image_0046.jpg",
+      "width": 3120,
+      "height": 4160,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            1562.75,
+            2045.93,
+            1902.78,
+            2231.91
+          ],
+          "plate_text": "MH18AA1002",
+          "rotation": 0.0
+        }
+      ]
+    },
+    {
+      "id": "image_0047",
+      "image_path": "data/raw/datacluster_sample/images/image_0047.jpg",
+      "width": 4000,
+      "height": 3000,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            2094.1,
+            1823.53,
+            2477.01,
+            1962.8
+          ],
+          "plate_text": "KA01AJ7533",
+          "rotation": 0.0
+        }
+      ]
+    }
+  ]
+}

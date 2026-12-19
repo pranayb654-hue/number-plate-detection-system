@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: bharat-anpr-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: LOG_PLATE_TEXT
+        value: "false"
+      - key: STORE_UPLOADS
+        value: "false"
