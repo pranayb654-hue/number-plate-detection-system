@@ -20,23 +20,21 @@ import { ProcessingWorkspace } from "@/components/ProcessingWorkspace";
 import { BatchProcessor } from "@/components/BatchProcessor";
 import { AnalyticsView } from "@/components/AnalyticsView";
 import { AboutView } from "@/components/AboutView";
+import { useSessionTelemetry } from "@/hooks/useSessionTelemetry";
 import {
   fetchEvaluationReport,
   fetchHealth,
-  fetchSessionStats,
-  resetSessionStats,
 } from "@/services/api";
 import type {
   DetectResponse,
   EvaluationReport,
   HealthStatus,
-  SessionStats,
 } from "@/lib/types";
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<NavTab>("home");
   const [health, setHealth] = useState<HealthStatus | null>(null);
-  const [stats, setStats] = useState<SessionStats | null>(null);
+  const { stats, recordDetect, recordBatch, resetAll } = useSessionTelemetry();
   const [evaluation, setEvaluation] = useState<EvaluationReport | null>(null);
   const [sharedFile, setSharedFile] = useState<File | null>(null);
   const [latestDetectResult, setLatestDetectResult] =
@@ -44,13 +42,11 @@ export default function HomePage() {
 
   const loadTelemetry = useCallback(async () => {
     try {
-      const [h, s, ev] = await Promise.all([
+      const [h, ev] = await Promise.all([
         fetchHealth().catch(() => null),
-        fetchSessionStats().catch(() => null),
         fetchEvaluationReport().catch(() => null),
       ]);
       if (h) setHealth(h);
-      if (s) setStats(s);
       if (ev) setEvaluation(ev);
     } catch {
       // Handled per-call
@@ -62,12 +58,7 @@ export default function HomePage() {
   }, [loadTelemetry]);
 
   const handleResetStats = async () => {
-    try {
-      const fresh = await resetSessionStats();
-      setStats(fresh);
-    } catch {
-      // Ignore if offline
-    }
+    await resetAll();
   };
 
   const realDetMetrics =
@@ -294,7 +285,7 @@ export default function HomePage() {
           onImageShared={(f) => setSharedFile(f)}
           onDetectionCompleted={(res) => {
             setLatestDetectResult(res);
-            void loadTelemetry();
+            recordDetect(res);
           }}
         />
       )}
@@ -307,7 +298,7 @@ export default function HomePage() {
       )}
 
       {activeTab === "batch" && (
-        <BatchProcessor onBatchCompleted={() => void loadTelemetry()} />
+        <BatchProcessor onBatchCompleted={(res) => recordBatch(res)} />
       )}
 
       {activeTab === "analytics" && (

@@ -30,9 +30,19 @@ const SAMPLE_FIXTURES = [
     filename: "syn_01_hsrp_white_mh12de1433.jpg",
   },
   {
+    label: "Commercial Yellow (DL1PA9021)",
+    path: "/samples/syn_02_commercial_yellow_dl1pa9021.jpg",
+    filename: "syn_02_commercial_yellow_dl1pa9021.jpg",
+  },
+  {
     label: "BH Series (22BH4512AB)",
     path: "/samples/syn_04_bh_series_22bh4512ab.jpg",
     filename: "syn_04_bh_series_22bh4512ab.jpg",
+  },
+  {
+    label: "Two-Line Bike (AP39BM6412)",
+    path: "/samples/syn_07_two_line_bike_ap39bm6412.jpg",
+    filename: "syn_07_two_line_bike_ap39bm6412.jpg",
   },
   {
     label: "Multi-Plate Scene",

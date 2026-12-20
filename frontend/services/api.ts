@@ -128,19 +128,58 @@ export async function detectPlate(
 export async function detectBatchPlates(
   files: File[]
 ): Promise<BatchDetectResponse> {
-  const form = new FormData();
-  for (const file of files) {
-    form.append("files", await prepareUploadFile(file));
-  }
-  const res = await fetch(
-    `${resolveApiBaseUrl()}/api/detect/batch?detector=opencv_contour`,
-    {
-      method: "POST",
-      body: form,
+  const prepared = await Promise.all(files.map((f) => prepareUploadFile(f)));
+  const MAX_CHUNK_BYTES = 3.2 * 1024 * 1024;
+
+  const chunks: File[][] = [];
+  let current: File[] = [];
+  let currentBytes = 0;
+
+  for (const f of prepared) {
+    if (current.length > 0 && currentBytes + f.size > MAX_CHUNK_BYTES) {
+      chunks.push(current);
+      current = [];
+      currentBytes = 0;
     }
-  );
-  if (!res.ok) throw new Error(await parseErrorMessage(res));
-  return res.json();
+    current.push(f);
+    currentBytes += f.size;
+  }
+  if (current.length > 0) chunks.push(current);
+
+  const aggregated: BatchDetectResponse = {
+    total_files: 0,
+    processed_files: 0,
+    failed_files: 0,
+    total_plates_detected: 0,
+    total_processing_time_ms: 0,
+    items: [],
+  };
+
+  for (const chunk of chunks) {
+    const form = new FormData();
+    for (const file of chunk) {
+      form.append("files", file);
+    }
+    const res = await fetch(
+      `${resolveApiBaseUrl()}/api/detect/batch?detector=opencv_contour`,
+      {
+        method: "POST",
+        body: form,
+      }
+    );
+    if (!res.ok) throw new Error(await parseErrorMessage(res));
+    const part: BatchDetectResponse = await res.json();
+    aggregated.total_files += part.total_files;
+    aggregated.processed_files += part.processed_files;
+    aggregated.failed_files += part.failed_files;
+    aggregated.total_plates_detected += part.total_plates_detected;
+    aggregated.total_processing_time_ms += part.total_processing_time_ms;
+    aggregated.items.push(...part.items);
+  }
+
+  aggregated.total_processing_time_ms =
+    Math.round(aggregated.total_processing_time_ms * 100) / 100;
+  return aggregated;
 }
 
 export async function preprocessWorkspaceImage(

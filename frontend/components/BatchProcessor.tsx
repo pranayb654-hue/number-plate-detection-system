@@ -15,7 +15,7 @@ import { detectBatchPlates } from "@/services/api";
 import type { BatchDetectResponse } from "@/lib/types";
 
 interface BatchProcessorProps {
-  onBatchCompleted?: () => void;
+  onBatchCompleted?: (result: BatchDetectResponse) => void;
 }
 
 export function BatchProcessor({ onBatchCompleted }: BatchProcessorProps) {
@@ -52,7 +52,7 @@ export function BatchProcessor({ onBatchCompleted }: BatchProcessorProps) {
     try {
       const res = await detectBatchPlates(files);
       setBatchResult(res);
-      onBatchCompleted?.();
+      onBatchCompleted?.(res);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Batch processing request failed."

@@ -26,6 +26,9 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
     description=(
         "Automated Indian Vehicle Number Plate Detection & Recognition API using "
         "OpenCV Contour Localization, Adaptive Preprocessing, and Tesseract LSTM OCR."

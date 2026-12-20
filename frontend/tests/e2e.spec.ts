@@ -72,6 +72,9 @@ test.describe("BharatANPR Full-Stack E2E Workflow", () => {
       page.getByText(/Live Session Telemetry/i)
     ).toBeVisible();
     await expect(
+      page.getByText(/Detection Outcomes Breakdown/i)
+    ).toBeVisible();
+    await expect(
       page.getByText(/Ground-Truth Benchmark Evaluation/i)
     ).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04_analytics_evaluation.png"), fullPage: true });
