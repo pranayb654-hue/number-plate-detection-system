@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Download,
   FileImage,
+  GitCompare,
   Loader2,
   RefreshCw,
   ScanLine,
@@ -14,8 +15,12 @@ import {
   Upload,
   XCircle,
 } from "lucide-react";
-import { detectPlate } from "@/services/api";
-import type { DetectResponse } from "@/lib/types";
+import { compareDetectors, detectPlate } from "@/services/api";
+import type {
+  CompareDetectorsResponse,
+  DetectResponse,
+  DetectorName,
+} from "@/lib/types";
 import { PlateBadge } from "@/components/PlateBadge";
 
 interface DetectionStudioProps {
@@ -49,6 +54,31 @@ const SAMPLE_FIXTURES = [
     path: "/samples/syn_08_multi_plate_scene.jpg",
     filename: "syn_08_multi_plate_scene.jpg",
   },
+  {
+    label: "Distant Vehicle",
+    path: "/samples/syn_10_distant_pb10xy3421.jpg",
+    filename: "syn_10_distant_pb10xy3421.jpg",
+  },
+  {
+    label: "Blurred Plate",
+    path: "/samples/syn_11_blurred_kl07cd5519.jpg",
+    filename: "syn_11_blurred_kl07cd5519.jpg",
+  },
+  {
+    label: "Crowded 3-Vehicle Traffic",
+    path: "/samples/syn_12_crowded_traffic_3plates.jpg",
+    filename: "syn_12_crowded_traffic_3plates.jpg",
+  },
+  {
+    label: "Angled 14° Plate",
+    path: "/samples/syn_13_angled_14deg_rj14uv9012.jpg",
+    filename: "syn_13_angled_14deg_rj14uv9012.jpg",
+  },
+  {
+    label: "No-Plate Taillights",
+    path: "/samples/syn_14_no_plate_bumper_taillights.jpg",
+    filename: "syn_14_no_plate_bumper_taillights.jpg",
+  },
 ];
 
 export function DetectionStudio({
@@ -59,9 +89,12 @@ export function DetectionStudio({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
+  const [detector, setDetector] = useState<DetectorName>("yolo_plate");
   const [loading, setLoading] = useState(false);
+  const [compareLoading, setCompareLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DetectResponse | null>(null);
+  const [comparison, setComparison] = useState<CompareDetectorsResponse | null>(null);
   const [userCorrections, setUserCorrections] = useState<Record<number, string>>({});
 
   const acceptFile = (file: File) => {
@@ -78,6 +111,7 @@ export function DetectionStudio({
     setSelectedFile(file);
     setPreviewUrl(URL.createObjectURL(file));
     setResult(null);
+    setComparison(null);
     setError(null);
     setUserCorrections({});
     onImageShared?.(file);
@@ -88,6 +122,7 @@ export function DetectionStudio({
     setSelectedFile(null);
     setPreviewUrl(null);
     setResult(null);
+    setComparison(null);
     setError(null);
     setUserCorrections({});
     if (inputRef.current) inputRef.current.value = "";
@@ -98,13 +133,30 @@ export function DetectionStudio({
     setLoading(true);
     setError(null);
     try {
-      const data = await detectPlate(selectedFile);
+      const data = await detectPlate(selectedFile, 8, detector);
       setResult(data);
       onDetectionCompleted?.(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Detection request failed.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCompareMethods = async () => {
+    if (!selectedFile) return;
+    setCompareLoading(true);
+    setError(null);
+    try {
+      const data = await compareDetectors(selectedFile, 8);
+      setComparison(data);
+      if (!result) {
+        setResult(data.yolo_result);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Detector comparison failed.");
+    } finally {
+      setCompareLoading(false);
     }
   };
 
@@ -172,26 +224,52 @@ export function DetectionStudio({
               Number Plate Detection Studio
             </h2>
             <p className="text-sm text-muted">
-              Upload a vehicle image to execute OpenCV contour localization,
-              perspective rectification, adaptive thresholding, and Tesseract LSTM OCR.
+              Upload any vehicle photograph to run Fine-Tuned YOLO11n ONNX plate localization
+              (or compare with OpenCV contours), perspective rectification, and Tesseract 5 LSTM OCR.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-muted flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-              Synthetic Test Fixtures:
-            </span>
-            {SAMPLE_FIXTURES.map((s) => (
-              <button
-                key={s.filename}
-                type="button"
-                onClick={() => loadSampleFixture(s.path, s.filename)}
-                className="text-xs px-2.5 py-1.5 rounded-lg elevated-card hover:border-sky-500/50 transition font-medium"
-              >
-                {s.label}
-              </button>
-            ))}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs font-medium text-muted">Detector:</span>
+            <button
+              type="button"
+              onClick={() => setDetector("yolo_plate")}
+              className={`text-xs px-3 py-1.5 rounded-lg font-semibold border transition ${
+                detector === "yolo_plate"
+                  ? "bg-emerald-600/20 text-emerald-300 border-emerald-500/50"
+                  : "elevated-card text-muted hover:text-white"
+              }`}
+            >
+              YOLO11n ONNX (Primary)
+            </button>
+            <button
+              type="button"
+              onClick={() => setDetector("opencv_contour")}
+              className={`text-xs px-3 py-1.5 rounded-lg font-semibold border transition ${
+                detector === "opencv_contour"
+                  ? "bg-sky-600/20 text-sky-300 border-sky-500/50"
+                  : "elevated-card text-muted hover:text-white"
+              }`}
+            >
+              OpenCV Contour (Baseline)
+            </button>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-subtle)]">
+          <span className="text-xs text-muted flex items-center gap-1 mr-1">
+            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+            Synthetic Test Fixtures:
+          </span>
+          {SAMPLE_FIXTURES.map((s) => (
+            <button
+              key={s.filename}
+              type="button"
+              onClick={() => loadSampleFixture(s.path, s.filename)}
+              className="text-[11px] px-2.5 py-1 rounded-lg elevated-card hover:border-sky-500/50 transition font-medium"
+            >
+              {s.label}
+            </button>
+          ))}
         </div>
 
         {/* Dropzone or Preview */}
@@ -250,7 +328,12 @@ export function DetectionStudio({
                 <div className="text-xs text-muted space-y-1">
                   <p>Size: {(selectedFile.size / 1024).toFixed(1)} KB</p>
                   <p>Type: {selectedFile.type || "image"}</p>
-                  <p>Pipeline: OpenCV Contours → Perspective Crop → Tesseract 5 LSTM</p>
+                  <p>
+                    Pipeline:{" "}
+                    {detector === "yolo_plate"
+                      ? "YOLO11n ONNX → Controlled Crop → Tesseract 5 LSTM"
+                      : "OpenCV Contour → Controlled Crop → Tesseract 5 LSTM"}
+                  </p>
                 </div>
               </div>
 
@@ -258,18 +341,37 @@ export function DetectionStudio({
                 <button
                   type="button"
                   onClick={handleDetect}
-                  disabled={loading}
+                  disabled={loading || compareLoading}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold tracking-wide shadow-lg shadow-emerald-950/40 transition"
                 >
                   {loading ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      RUNNING OPENCV & TESSERACT...
+                      RUNNING {detector === "yolo_plate" ? "YOLO11n" : "OPENCV"} &amp; TESSERACT...
                     </>
                   ) : (
                     <>
                       <ScanLine className="w-5 h-5" />
                       DETECT NUMBER PLATE
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCompareMethods}
+                  disabled={loading || compareLoading}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl elevated-card hover:border-sky-500/60 disabled:opacity-60 text-sky-300 font-semibold text-xs transition"
+                >
+                  {compareLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      COMPARING YOLO11n VS OPENCV...
+                    </>
+                  ) : (
+                    <>
+                      <GitCompare className="w-4 h-4" />
+                      COMPARE YOLO11n VS OPENCV CONTOUR
                     </>
                   )}
                 </button>
@@ -345,8 +447,23 @@ export function DetectionStudio({
               ) : (
                 <XCircle className="w-6 h-6 text-rose-400 shrink-0 mt-0.5" />
               )}
-              <div>
+                <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
+                  <span
+                    className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold border ${
+                      result.detection_status === "detected"
+                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
+                        : result.detection_status === "detected_ocr_uncertain"
+                          ? "bg-amber-500/20 text-amber-300 border-amber-500/50"
+                          : "bg-rose-500/20 text-rose-300 border-rose-500/50"
+                    }`}
+                  >
+                    {result.detection_status === "detected"
+                      ? "GREEN · Plate detected & OCR reliable"
+                      : result.detection_status === "detected_ocr_uncertain"
+                        ? "YELLOW · Plate detected, OCR needs manual review"
+                        : "RED · No reliable plate detected"}
+                  </span>
                   <h3 className="text-lg font-bold">{result.status_label}</h3>
                   <span className="text-xs font-mono px-2 py-0.5 rounded-md elevated-card">
                     {result.num_plates_detected} plate(s) · {result.processing_time_ms.toFixed(1)} ms
@@ -436,13 +553,68 @@ export function DetectionStudio({
             <div className="surface-card rounded-2xl p-8 text-center space-y-2">
               <XCircle className="w-10 h-10 text-rose-400 mx-auto" />
               <h4 className="font-semibold text-base">
-                No Number Plate Localized
+                No Reliable Number Plate Localized
               </h4>
               <p className="text-sm text-muted max-w-xl mx-auto">
-                No candidate region satisfied the OpenCV aspect ratio, edge density,
-                and character-component filters. Try a sharper front/rear angle or inspect
-                the Canny edges and adaptive threshold maps in the Image Processing Workspace.
+                RED Status: No candidate region satisfied the plate detector &amp; validation filters.
+                Try comparing YOLO11n vs. OpenCV Contour or inspect edge/threshold maps in the Processing Workspace.
               </p>
+            </div>
+          )}
+
+          {/* Side-by-Side Live Computer Vision Method Comparison */}
+          {comparison && (
+            <div className="surface-card rounded-2xl p-5 space-y-4 border border-sky-500/30">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                <div>
+                  <h3 className="font-bold text-base flex items-center gap-2">
+                    <GitCompare className="w-4 h-4 text-sky-400" />
+                    Computer Vision Detection Comparison (YOLO11n ONNX vs. OpenCV Contour)
+                  </h3>
+                  <p className="text-xs text-muted">
+                    Identical upload evaluated independently across both localization engines.
+                  </p>
+                </div>
+                <span className="text-xs font-mono px-2.5 py-1 rounded-lg elevated-card">
+                  YOLO: {comparison.comparison_summary.yolo_plates_detected} ({comparison.comparison_summary.yolo_processing_time_ms.toFixed(0)} ms) · OpenCV: {comparison.comparison_summary.opencv_plates_detected} ({comparison.comparison_summary.opencv_processing_time_ms.toFixed(0)} ms)
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {[
+                  { title: "Fine-Tuned YOLO11n (ONNX CPU)", badge: "Primary Learned Detector", res: comparison.yolo_result, color: "text-emerald-400" },
+                  { title: "OpenCV Contour Heuristic", badge: "Classical Baseline", res: comparison.opencv_result, color: "text-amber-400" },
+                ].map((side) => (
+                  <div key={side.title} className="elevated-card rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className={`text-xs font-bold ${side.color}`}>{side.title}</span>
+                      <span className="text-[11px] font-mono text-muted">
+                        {side.res.num_plates_detected} dets · {side.res.processing_time_ms.toFixed(1)} ms
+                      </span>
+                    </div>
+                    <div className="rounded-lg bg-slate-950/70 overflow-hidden flex items-center justify-center max-h-64">
+                      <img src={side.res.annotated_image} alt={side.title} className="max-h-64 w-auto object-contain" />
+                    </div>
+                    {side.res.plates.length > 0 ? (
+                      <div className="space-y-1.5 text-xs">
+                        {side.res.plates.map((p) => (
+                          <div key={p.plate_id} className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-950/50 border border-[var(--border-subtle)]">
+                            <span className="font-mono">
+                              #{p.plate_id} [{p.bbox.join(", ")}] →{" "}
+                              <strong className="text-white">{p.normalized_ocr_output || "UNREADABLE"}</strong>
+                            </span>
+                            <span className="text-muted font-mono">
+                              Det {p.detection_confidence.toFixed(0)}% · OCR {p.ocr_confidence.toFixed(0)}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-muted">No plates localized by this detector.</p>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>

@@ -78,16 +78,16 @@ export default function HomePage() {
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Live OpenCV Contour Localization + Tesseract 5 LSTM OCR
+                Fine-Tuned YOLO11n ONNX + OpenCV Comparison &amp; Tesseract 5 LSTM OCR
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                Automated Number Plate Detection & Recognition for Indian Vehicles
+                Automated Number Plate Detection &amp; Recognition for Indian Vehicles
               </h2>
               <p className="text-sm sm:text-base text-muted leading-relaxed">
-                Upload any vehicle photograph to run multi-cue OpenCV contour
-                detection, 4-point perspective correction, adaptive noise
-                reduction & thresholding, Tesseract LSTM character extraction,
-                and Indian RTO/BH format validation in real time.
+                Upload any single or multi-vehicle photograph to run fine-tuned YOLO11n
+                plate localization (with OpenCV contour comparison), controlled non-clipping
+                cropping &amp; perspective rectification, 7-variant adaptive preprocessing,
+                Tesseract 5 LSTM OCR, and Indian RTO/BH format validation in real time.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -155,7 +155,7 @@ export default function HomePage() {
                   {stats?.plates_detected ?? 0}
                 </div>
                 <div className="text-[11px] text-muted">
-                  OpenCV multi-cue localization
+                  YOLO11n ONNX + OpenCV comparison
                 </div>
               </div>
 
@@ -183,7 +183,7 @@ export default function HomePage() {
                   <span className="text-sm font-normal text-muted ml-1">ms</span>
                 </div>
                 <div className="text-[11px] text-muted">
-                  Preprocess + Contour + Tesseract
+                  Preprocess + ONNX Detect + Tesseract
                 </div>
               </div>
             </div>
@@ -261,11 +261,11 @@ export default function HomePage() {
               <ol className="space-y-2 text-xs text-muted">
                 {[
                   "1. Safe Decoding & EXIF Orientation Correction",
-                  "2. Quality Assessment (Brightness, Contrast, Blur)",
-                  "3. Multi-Cue OpenCV Localization (Sobel-X + Blackhat + Canny)",
-                  "4. Candidate Filtering & 4-Point Perspective Warp",
-                  "5. Multi-Variant Tesseract LSTM OCR & Scoring",
-                  "6. Indian State / BH Validation & Uncertainty Flagging",
+                  "2. Quality Assessment & Adaptive Image Preprocessing",
+                  "3. Primary Fine-Tuned YOLO11n (512px ONNX CPU) + Wide Scene Tiling",
+                  "4. Taillight/Bodywork Suppression & OpenCV Contour Comparison",
+                  "5. Controlled Unclipped Crop, Safe Warp & 7-Variant Tesseract 5 LSTM",
+                  "6. Indian State / BH Validation & Transparent Uncertainty Flagging",
                 ].map((step) => (
                   <li
                     key={step}

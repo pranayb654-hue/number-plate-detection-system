@@ -169,30 +169,105 @@ def recognize_plate_text(
             error_message="Empty plate region provided to OCR.",
         )
 
+    from backend.preprocessing.pipeline import (
+        build_two_line_stitched_plate,
+        extract_frame_cleaned_variants,
+        has_two_line_valley,
+    )
+
     h, w = plate_bgr.shape[:2]
     ar = aspect_ratio if aspect_ratio is not None else (w / max(1.0, float(h)))
-    is_two_line = ar < 2.25
 
-    if is_two_line:
+    # Merge optional frame/footer-cleaned variants cleanly for bordered & embossed plates
+    extra_cleaned = extract_frame_cleaned_variants(plate_bgr)
+    variants.update(extra_cleaned)
+
+    otsu_v = variants.get("otsu_threshold")
+    valley_split = has_two_line_valley(otsu_v) if otsu_v is not None else False
+    # True two-line layout ONLY when aspect is genuinely compact (< 1.75) or clear tall two-row valley (< 2.05)
+    is_strict_two_line = ar < 1.75 or (ar < 2.05 and valley_split)
+    try_both_layouts = (1.70 <= ar <= 2.25) and not is_strict_two_line
+
+    if is_strict_two_line:
+        for base_k, stitch_k in (
+            ("otsu_threshold", "two_line_stitched_otsu"),
+            ("bilateral_filtered", "two_line_stitched_bilateral"),
+        ):
+            if base_k in variants:
+                variants[stitch_k] = build_two_line_stitched_plate(variants[base_k])
+
         run_plan = [
-            ("clahe_sharpened", 6, False),
-            ("otsu_binary", 6, False),
-            ("adaptive_binary", 6, False),
-            ("otsu_binary", 11, True),
-            ("grayscale_upscaled", 6, False),
+            ("clahe_enhanced", 6, False),
+            ("otsu_threshold", 6, False),
+            ("two_line_stitched_otsu", 7, False),
+            ("adaptive_threshold", 6, False),
+            ("two_line_stitched_bilateral", 13, False),
+            ("otsu_threshold", 11, False),
+            ("otsu_threshold", 6, True),
         ]
     else:
-        run_plan = [
-            ("clahe_sharpened", 7, False),
-            ("otsu_binary", 7, False),
-            ("adaptive_binary", 7, False),
-            ("grayscale_upscaled", 7, False),
-            ("morph_cleaned", 7, False),
-            ("otsu_binary", 7, True),
-        ]
+        run_plan = []
+        if "frame_cleaned_grayscale" in variants:
+            run_plan.extend([
+                ("frame_cleaned_grayscale", 7, False),
+                ("frame_cleaned_binary", 7, False),
+            ])
+        run_plan.extend([
+            ("clahe_enhanced", 7, False),
+            ("otsu_threshold", 7, False),
+            ("bilateral_filtered", 7, False),
+            ("adaptive_threshold", 7, False),
+            ("lightly_sharpened", 8, False),
+            ("frame_cleaned_grayscale" if "frame_cleaned_grayscale" in variants else "morphologically_cleaned", 13, False),
+            ("otsu_threshold", 7, True),
+        ])
+        if try_both_layouts:
+            run_plan.append(("otsu_threshold", 6, False))
 
     raw_candidates: List[Tuple[OCRVariantCandidate, List[float]]] = []
     errors: List[str] = []
+
+    def _register_candidate(variant_label: str, psm: int, use_wl: bool, raw_s: str, conf: float, word_confs: List[Dict], char_confs: List[float]) -> bool:
+        norm_txt = normalize_plate_text(raw_s)
+        if not norm_txt or len(norm_txt) < 2:
+            return False
+
+        val = validate_indian_plate(norm_txt, char_confidences=char_confs, overall_confidence=conf)
+        effective_conf_score = conf if (not use_wl or conf > 0) else 42.0
+        score = effective_conf_score
+
+        # Length & character plausibility heuristics
+        if 8 <= len(norm_txt) <= 10:
+            score += 18.0
+        elif len(norm_txt) in (6, 7, 11):
+            score += 6.0
+        elif len(norm_txt) < 5 or len(norm_txt) > 12:
+            score -= 26.0
+        if len(set(norm_txt)) <= 2:
+            score -= 15.0
+
+        # Penalize noisy multiline/symbol clutter relative to normalized alphanumeric core
+        raw_non_ws = len("".join(raw_s.split()))
+        if raw_non_ws > len(norm_txt) + 5:
+            score -= 10.0
+
+        if val.is_format_match:
+            score += 26.0
+        elif len(norm_txt) >= 2 and norm_txt[:2] in INDIAN_STATE_CODES:
+            score += 10.0
+
+        cand = OCRVariantCandidate(
+            variant_name=f"{variant_label}{'_wl' if use_wl else ''}",
+            psm=psm,
+            raw_text=raw_s,
+            normalized_text=norm_txt,
+            confidence=conf,
+            word_confidences=word_confs,
+            composite_score=round(score, 2),
+            is_indian_format_match=val.is_format_match,
+        )
+        raw_candidates.append((cand, char_confs))
+        return not use_wl and conf >= 78.0 and val.is_format_match
 
     for variant_name, psm, use_wl in run_plan:
         img = variants.get(variant_name)
@@ -206,44 +281,32 @@ def recognize_plate_text(
             errors.append(str(exc))
             continue
 
-        norm_txt = normalize_plate_text(raw_txt)
-        if not norm_txt or len(norm_txt) < 2:
-            continue
+        strong = _register_candidate(variant_name, psm, use_wl, raw_txt, conf, word_confs, char_confs)
+        # If single-line crop returned multiline text (e.g. small dealer branding below plate), evaluate primary lines independently
+        if not is_strict_two_line and "\n" in raw_txt:
+            for li, line in enumerate(l.strip() for l in raw_txt.splitlines() if l.strip()):
+                if len(normalize_plate_text(line)) >= 5:
+                    _register_candidate(f"{variant_name}_L{li + 1}", psm, use_wl, line, conf, word_confs, char_confs)
 
-        val = validate_indian_plate(norm_txt, char_confidences=char_confs, overall_confidence=conf)
-        # Composite candidate ranking score
-        # Note: non-whitelisted runs preserve real LSTM confidences; whitelisted runs may report 0.0
-        effective_conf_score = conf if (not use_wl or conf > 0) else 45.0
-        score = effective_conf_score
-        if 8 <= len(norm_txt) <= 10:
-            score += 18.0
-        elif len(norm_txt) in (6, 7, 11):
-            score += 7.0
-        elif len(norm_txt) < 5 or len(norm_txt) > 12:
-            score -= 25.0
-
-        if val.is_format_match:
-            score += 24.0
-        elif len(norm_txt) >= 2 and norm_txt[:2] in INDIAN_STATE_CODES:
-            score += 9.0
-
-        cand = OCRVariantCandidate(
-            variant_name=f"{variant_name}{'_wl' if use_wl else ''}",
-            psm=psm,
-            raw_text=raw_txt,
-            normalized_text=norm_txt,
-            confidence=conf,
-            word_confidences=word_confs,
-            composite_score=round(score, 2),
-            is_indian_format_match=val.is_format_match,
-        )
-        raw_candidates.append((cand, char_confs))
-        # Early exit when we already have high real confidence + valid Indian format agreement
-        if not use_wl and conf >= 84.0 and val.is_format_match and len(raw_candidates) >= 2:
-            if any(c.normalized_text == norm_txt for c, _ in raw_candidates[:-1]):
+        # Early exit after >= 2 independent variant passes agree on high-confidence Indian format match
+        if strong and len(raw_candidates) >= 2:
+            last_norm = raw_candidates[-1][0].normalized_text
+            if sum(1 for c, _ in raw_candidates[:-1] if c.normalized_text == last_norm) >= 1:
                 break
 
+    # Safety fallback on original_grayscale if primary runs produced zero candidates or no Indian format match
+    if not raw_candidates or not any(c.is_indian_format_match for c, _ in raw_candidates):
+        orig_img = variants.get("original_grayscale")
+        if orig_img is not None:
+            try:
+                raw_txt, conf, word_confs, char_confs = _run_tesseract_single(orig_img, psm=7, oem=1, lang=lang, use_whitelist=False)
+                _register_candidate("original_grayscale", 7, False, raw_txt, conf, word_confs, char_confs)
+            except TesseractError:
+                pass
+
     if not raw_candidates:
+        # Remove helper stitch keys before returning the 7 canonical visualization variants
+        display_variants = {k: v for k, v in variants.items() if not k.startswith("two_line_stitched_")}
         return PlateOCRResult(
             status="failed",
             raw_text="",
@@ -253,24 +316,23 @@ def recognize_plate_text(
             char_confidences=[],
             best_variant=None,
             best_psm=None,
-            engine_info="Tesseract LSTM (--oem 1)",
-            processed_variants=variants,
+            engine_info="Tesseract 5 LSTM (--oem 1)",
+            processed_variants=display_variants,
             validation=validate_indian_plate(""),
-            error_message=errors[0] if errors else "Tesseract could not recognize readable characters on the detected plate.",
+            error_message=errors[0] if errors else "Plate detected — OCR failed to extract readable characters. Manual review required.",
         )
 
-    # Add consensus bonus for variants agreeing on the same normalized text
+    # Consensus bonus across preprocessing variants & PSMs
     counts: Dict[str, int] = {}
     for cand, _ in raw_candidates:
         counts[cand.normalized_text] = counts.get(cand.normalized_text, 0) + 1
     for cand, _ in raw_candidates:
         agreements = counts.get(cand.normalized_text, 1) - 1
-        cand.composite_score = round(cand.composite_score + agreements * 6.0, 2)
+        cand.composite_score = round(cand.composite_score + agreements * 7.5, 2)
 
     raw_candidates.sort(key=lambda pair: (pair[0].composite_score, pair[0].confidence), reverse=True)
     best_cand, best_char_confs = raw_candidates[0]
 
-    # Deduplicate alternative candidate strings for display
     seen_texts = set()
     unique_candidates: List[OCRVariantCandidate] = []
     for cand, _ in raw_candidates:
@@ -284,13 +346,22 @@ def recognize_plate_text(
         overall_confidence=best_cand.confidence,
     )
 
-    if len(best_cand.normalized_text) < 4 or best_cand.confidence < 35.0:
+    is_very_small_source = h < 18 and w < 38
+    uncertainty_msg: Optional[str] = None
+    if len(best_cand.normalized_text) < 4 or best_cand.confidence < 30.0:
         status = "uncertain" if best_cand.normalized_text else "failed"
-    elif final_validation.manual_review_required or best_cand.confidence < 65.0:
+        uncertainty_msg = (
+            "Plate detected — OCR uncertain. Please review the extracted characters."
+            if best_cand.normalized_text
+            else "Plate detected — OCR failed to extract readable characters."
+        )
+    elif is_very_small_source or len(best_cand.normalized_text) < 6 or final_validation.manual_review_required or best_cand.confidence < 65.0:
         status = "uncertain"
+        uncertainty_msg = "Plate detected — OCR uncertain. Please review the extracted characters."
     else:
         status = "success"
 
+    display_variants = {k: v for k, v in variants.items() if not k.startswith("two_line_stitched_")}
     return PlateOCRResult(
         status=status,
         raw_text=best_cand.raw_text,
@@ -300,8 +371,9 @@ def recognize_plate_text(
         char_confidences=best_char_confs,
         best_variant=best_cand.variant_name,
         best_psm=best_cand.psm,
-        engine_info="Tesseract LSTM (--oem 1)",
+        engine_info="Tesseract 5 LSTM (--oem 1 · raw word confidence, uncalibrated)",
         candidates=unique_candidates[:5],
         validation=final_validation,
-        processed_variants=variants,
+        processed_variants=display_variants,
+        error_message=uncertainty_msg,
     )

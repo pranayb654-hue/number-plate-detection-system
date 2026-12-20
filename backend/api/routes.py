@@ -10,6 +10,7 @@ from backend.config import BASE_DIR, settings
 from backend.detection.registry import list_detectors
 from backend.models.schemas import (
     BatchDetectResponseSchema,
+    CompareDetectorsResponseSchema,
     DetectResponseSchema,
     DirectOCRResponseSchema,
     PreprocessWorkspaceResponseSchema,
@@ -20,6 +21,7 @@ from backend.preprocessing.pipeline import InvalidImageError
 from backend.services.anpr_service import (
     run_batch_pipeline,
     run_detection_pipeline,
+    run_detector_comparison,
     run_direct_ocr,
     run_preprocess_workspace,
     telemetry,
@@ -71,12 +73,26 @@ def health_check() -> dict:
         except Exception:
             tesseract_ok = False
 
+    onnx_weights = BASE_DIR / "backend" / "weights" / "plate_detector.onnx"
+    yolo_onnx_ok = onnx_weights.exists()
+    ort_providers: List[str] = []
+    if yolo_onnx_ok:
+        try:
+            import onnxruntime as ort
+
+            ort_providers = [p for p in ort.get_available_providers() if "CPU" in p] or ort.get_available_providers()
+        except Exception:
+            yolo_onnx_ok = False
+
     return {
-        "status": "healthy" if tesseract_ok else "degraded",
+        "status": "healthy" if (tesseract_ok and yolo_onnx_ok) else "degraded",
         "api": "online",
         "tesseract_available": tesseract_ok,
         "tesseract_version": tesseract_version,
+        "yolo_onnx_available": yolo_onnx_ok,
+        "onnx_providers": ort_providers,
         "detectors": list_detectors(),
+        "default_detector": "yolo_plate",
         "store_uploads": settings.STORE_UPLOADS,
         "log_plate_text": settings.LOG_PLATE_TEXT,
     }
@@ -92,8 +108,8 @@ def api_info() -> dict:
         "max_upload_mb": settings.MAX_UPLOAD_MB,
         "max_batch_files": settings.MAX_BATCH_FILES,
         "detectors": list_detectors(),
-        "default_detector": "opencv_contour",
-        "ocr_engine": "Tesseract OCR (LSTM)",
+        "default_detector": "yolo_plate",
+        "ocr_engine": "Tesseract 5 LSTM (--oem 1 · raw word confidence)",
         "tesseract_configured": tesseract_cmd is not None,
         "supported_plate_formats": [
             "Standard Indian State/UT (SS DD LL DDDD)",
@@ -111,8 +127,8 @@ def api_info() -> dict:
 @router.post("/api/detect", response_model=DetectResponseSchema)
 async def detect_plate(
     file: UploadFile = File(...),
-    detector: str = Query(default="opencv_contour"),
-    max_plates: int = Query(default=5, ge=1, le=10),
+    detector: str = Query(default="yolo_plate"),
+    max_plates: int = Query(default=8, ge=1, le=12),
 ) -> DetectResponseSchema:
     payload = await _read_and_validate_upload(file)
     try:
@@ -129,10 +145,26 @@ async def detect_plate(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
 
+@router.post("/api/detect/compare", response_model=CompareDetectorsResponseSchema)
+async def compare_detectors(
+    file: UploadFile = File(...),
+    max_plates: int = Query(default=8, ge=1, le=12),
+) -> CompareDetectorsResponseSchema:
+    payload = await _read_and_validate_upload(file)
+    try:
+        return run_detector_comparison(
+            payload,
+            filename=file.filename or "upload.jpg",
+            max_plates=max_plates,
+        )
+    except InvalidImageError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+
 @router.post("/api/detect/batch", response_model=BatchDetectResponseSchema)
 async def detect_plates_batch(
     files: List[UploadFile] = File(...),
-    detector: str = Query(default="opencv_contour"),
+    detector: str = Query(default="yolo_plate"),
 ) -> BatchDetectResponseSchema:
     if not files:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No files provided.")

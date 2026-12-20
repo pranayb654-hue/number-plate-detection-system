@@ -3,7 +3,7 @@
   "source": "Generated locally via Pillow/NumPy for deterministic unit & E2E testing",
   "synthetic": true,
   "notes": "Synthetic fixtures are strictly separated from real-world evaluation metrics.",
-  "total_images": 9,
+  "total_images": 14,
   "records": [
     {
       "id": "syn_01_hsrp_white_mh12de1433",
@@ -180,6 +180,115 @@
       "scenario": "Negative Fixture (No License Plate)",
       "synthetic": true,
       "image_path": "data/test/synthetic/syn_09_negative_no_plate.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": []
+    },
+    {
+      "id": "syn_10_distant_pb10xy3421",
+      "scenario": "Distant Small Vehicle Plate",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_10_distant_pb10xy3421.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            408,
+            403,
+            553,
+            437
+          ],
+          "plate_text": "PB10XY3421"
+        }
+      ]
+    },
+    {
+      "id": "syn_11_blurred_kl07cd5519",
+      "scenario": "Motion-Blurred Plate (Uncertain OCR Control)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_11_blurred_kl07cd5519.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            343,
+            412,
+            618,
+            478
+          ],
+          "plate_text": "KL07CD5519"
+        }
+      ]
+    },
+    {
+      "id": "syn_12_crowded_traffic_3plates",
+      "scenario": "Crowded 3-Vehicle Traffic Scene (White + Yellow + EV)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_12_crowded_traffic_3plates.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            93,
+            404,
+            268,
+            446
+          ],
+          "plate_text": "MH02AB1122"
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            388,
+            398,
+            573,
+            442
+          ],
+          "plate_text": "KA01CD3344"
+        },
+        {
+          "label": "number_plate",
+          "bbox": [
+            695,
+            409,
+            875,
+            452
+          ],
+          "plate_text": "TN07EF5566"
+        }
+      ]
+    },
+    {
+      "id": "syn_13_angled_14deg_rj14uv9012",
+      "scenario": "Steep Angled Perspective Plate (14 deg)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_13_angled_14deg_rj14uv9012.jpg",
+      "width": 960,
+      "height": 640,
+      "objects": [
+        {
+          "label": "number_plate",
+          "bbox": [
+            323,
+            373,
+            638,
+            517
+          ],
+          "plate_text": "RJ14UV9012"
+        }
+      ]
+    },
+    {
+      "id": "syn_14_no_plate_bumper_taillights",
+      "scenario": "Negative Hard Control (Bumper, Chrome Trim & Red Taillights)",
+      "synthetic": true,
+      "image_path": "data/test/synthetic/syn_14_no_plate_bumper_taillights.jpg",
       "width": 960,
       "height": 640,
       "objects": []

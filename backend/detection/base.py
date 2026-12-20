@@ -22,6 +22,7 @@ class PlateCandidate:
     strategy: str
     perspective_corrected: bool
     cropped_bgr: np.ndarray
+    original_cropped_bgr: Optional[np.ndarray] = None
     score_breakdown: Dict[str, float] = field(default_factory=dict)
 
 

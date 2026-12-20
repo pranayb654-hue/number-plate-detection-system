@@ -106,7 +106,7 @@ export function AppShell({
               BharatANPR
             </div>
             <div className="text-[11px] text-muted">
-              OpenCV + Tesseract Studio
+              YOLO11n + OpenCV Studio
             </div>
           </div>
         </div>
@@ -163,12 +163,15 @@ export function AppShell({
           )}
         </div>
         <div className="text-[11px] text-muted font-mono space-y-0.5">
-          <div>Detector: OpenCV Contours</div>
+          <div>
+            Detector:{" "}
+            {health?.yolo_onnx_available ? "YOLO11n ONNX + OpenCV" : "OpenCV Contours"}
+          </div>
           <div>
             OCR:{" "}
             {health?.tesseract_version
               ? `Tesseract ${health.tesseract_version.split(".")[0]}`
-              : "Tesseract LSTM"}
+              : "Tesseract 5 LSTM"}
           </div>
         </div>
       </div>
@@ -221,8 +224,8 @@ export function AppShell({
                 {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
               </h1>
               <p className="text-[11px] text-muted hidden sm:block">
-                Automated Indian Number Plate Detection & Recognition · Real
-                OpenCV & Tesseract Pipeline
+                Automated Indian Number Plate Detection &amp; Recognition ·
+                YOLO11n ONNX, OpenCV &amp; Tesseract 5 LSTM
               </p>
             </div>
           </div>

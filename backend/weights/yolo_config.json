@@ -1,0 +1,5 @@
+{
+  "input_size": 512,
+  "conf_threshold": 0.32,
+  "nms_iou": 0.45
+}

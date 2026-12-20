@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import threading
 import time
 from typing import Any, Dict, List, Optional
@@ -10,6 +11,7 @@ from backend.detection.registry import get_detector
 from backend.models.schemas import (
     BatchDetectResponseSchema,
     BatchItemResultSchema,
+    CompareDetectorsResponseSchema,
     DetectResponseSchema,
     DetectedPlateSchema,
     DirectOCRResponseSchema,
@@ -201,8 +203,8 @@ def _map_quality(q) -> ImageQualitySchema:
 def run_detection_pipeline(
     image_bytes: bytes,
     filename: str = "upload.jpg",
-    detector_name: str = "opencv_contour",
-    max_plates: int = 5,
+    detector_name: str = "yolo_plate",
+    max_plates: int = 8,
     record_stats: bool = True,
 ) -> DetectResponseSchema:
     start = time.perf_counter()
@@ -215,6 +217,11 @@ def run_detection_pipeline(
 
     detector = get_detector(detector_name)
     det_res = detector.detect(image_bgr, exif_transposed=exif_transposed, max_plates=max_plates)
+    method_label = (
+        "Fine-Tuned YOLO11n (ONNX Runtime CPU)"
+        if detector_name == "yolo_plate"
+        else "OpenCV Multi-Cue Contour Heuristic"
+    )
 
     plates_out: List[DetectedPlateSchema] = []
     for cand in det_res.candidates:
@@ -223,11 +230,26 @@ def run_detection_pipeline(
             aspect_ratio=cand.aspect_ratio,
         )
         variants = ocr_res.processed_variants or {}
-        gray_plate = variants.get("grayscale_upscaled")
-        thresh_plate = variants.get("otsu_binary")
-        final_ocr_img = variants.get(ocr_res.best_variant or "otsu_binary")
+        gray_plate = (
+            variants["original_grayscale"]
+            if "original_grayscale" in variants
+            else variants.get("grayscale_upscaled")
+        )
+        thresh_plate = (
+            variants["otsu_threshold"]
+            if "otsu_threshold" in variants
+            else variants.get("otsu_binary")
+        )
+        best_base_key = re.sub(r"(_wl|_L\d+)$", "", ocr_res.best_variant or "")
+        final_ocr_img = variants.get(best_base_key)
         if final_ocr_img is None:
             final_ocr_img = thresh_plate
+
+        raw_crop = cand.original_cropped_bgr if cand.original_cropped_bgr is not None else cand.cropped_bgr
+        ocr_variant_b64 = {
+            vname: encode_image_base64(vimg, ext=".png")
+            for vname, vimg in variants.items()
+        }
 
         plates_out.append(
             DetectedPlateSchema(
@@ -240,12 +262,15 @@ def run_detection_pipeline(
                 edge_density=cand.edge_density,
                 character_component_count=cand.character_component_count,
                 strategy=cand.strategy,
+                detector_method=method_label,
                 perspective_corrected=cand.perspective_corrected,
                 score_breakdown=cand.score_breakdown,
+                original_crop_image=encode_image_base64(raw_crop, ext=".png"),
                 cropped_plate_image=encode_image_base64(cand.cropped_bgr, ext=".png"),
                 grayscale_plate_image=encode_image_base64(gray_plate, ext=".png") if gray_plate is not None else "",
                 threshold_plate_image=encode_image_base64(thresh_plate, ext=".png") if thresh_plate is not None else "",
                 final_ocr_input_image=encode_image_base64(final_ocr_img, ext=".png") if final_ocr_img is not None else "",
+                ocr_variants_images=ocr_variant_b64,
                 ocr_status=ocr_res.status,
                 raw_ocr_output=ocr_res.raw_text,
                 normalized_ocr_output=ocr_res.normalized_text,
@@ -275,7 +300,7 @@ def run_detection_pipeline(
     if not plates_out:
         det_status = "no_plate_detected"
         status_label = "No Plate Detected"
-        err_msg = "No rectangular license plate region met OpenCV contour and character-density criteria."
+        err_msg = f"No reliable license plate region detected using {method_label}."
     else:
         statuses = {p.ocr_status for p in plates_out}
         if "success" in statuses:
@@ -321,7 +346,7 @@ def run_detection_pipeline(
 
 def run_batch_pipeline(
     files: List[tuple[str, bytes]],
-    detector_name: str = "opencv_contour",
+    detector_name: str = "yolo_plate",
 ) -> BatchDetectResponseSchema:
     batch_start = time.perf_counter()
     items: List[BatchItemResultSchema] = []
@@ -335,7 +360,19 @@ def run_batch_pipeline(
             res = run_detection_pipeline(payload, filename=filename, detector_name=detector_name, record_stats=True)
             processed_ok += 1
             total_plates += res.num_plates_detected
-            primary = res.plates[0] if res.plates else None
+            primary = (
+                max(
+                    res.plates,
+                    key=lambda p: (
+                        int(p.validation.is_format_match),
+                        len(p.normalized_ocr_output) >= 8,
+                        p.ocr_confidence,
+                        p.detection_confidence,
+                    ),
+                )
+                if res.plates
+                else None
+            )
             items.append(
                 BatchItemResultSchema(
                     filename=filename,
@@ -433,4 +470,39 @@ def run_direct_ocr(image_bytes: bytes, filename: str = "plate.png") -> DirectOCR
         validation=_map_validation(ocr_res.validation),
         variant_images=variant_images,
         error_message=ocr_res.error_message,
+    )
+
+
+def run_detector_comparison(
+    image_bytes: bytes,
+    filename: str = "upload.jpg",
+    max_plates: int = 8,
+) -> CompareDetectorsResponseSchema:
+    """Compare Fine-Tuned YOLO11n ONNX vs OpenCV Contour detection side-by-side on the same image."""
+    yolo_res = run_detection_pipeline(
+        image_bytes,
+        filename=filename,
+        detector_name="yolo_plate",
+        max_plates=max_plates,
+        record_stats=False,
+    )
+    opencv_res = run_detection_pipeline(
+        image_bytes,
+        filename=filename,
+        detector_name="opencv_contour",
+        max_plates=max_plates,
+        record_stats=False,
+    )
+    return CompareDetectorsResponseSchema(
+        filename=filename,
+        yolo_result=yolo_res,
+        opencv_result=opencv_res,
+        comparison_summary={
+            "yolo_plates_detected": yolo_res.num_plates_detected,
+            "opencv_plates_detected": opencv_res.num_plates_detected,
+            "yolo_processing_time_ms": yolo_res.processing_time_ms,
+            "opencv_processing_time_ms": opencv_res.processing_time_ms,
+            "yolo_reliable_ocr_count": sum(1 for p in yolo_res.plates if p.ocr_status == "success"),
+            "opencv_reliable_ocr_count": sum(1 for p in opencv_res.plates if p.ocr_status == "success"),
+        },
     )

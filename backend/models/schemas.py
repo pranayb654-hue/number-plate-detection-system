@@ -47,12 +47,15 @@ class DetectedPlateSchema(BaseModel):
     edge_density: float
     character_component_count: int
     strategy: str
+    detector_method: str = "Fine-Tuned YOLO11n (ONNX CPU)"
     perspective_corrected: bool
     score_breakdown: Dict[str, float]
+    original_crop_image: str = ""
     cropped_plate_image: str
     grayscale_plate_image: str
     threshold_plate_image: str
     final_ocr_input_image: str
+    ocr_variants_images: Dict[str, str] = Field(default_factory=dict)
     ocr_status: str
     raw_ocr_output: str
     normalized_ocr_output: str
@@ -171,3 +174,10 @@ class SessionStatsSchema(BaseModel):
     confidence_distribution: List[Dict[str, Any]]
     recent_latency_ms: List[Dict[str, Any]]
     privacy_notice: str
+
+
+class CompareDetectorsResponseSchema(BaseModel):
+    filename: str
+    yolo_result: DetectResponseSchema
+    opencv_result: DetectResponseSchema
+    comparison_summary: Dict[str, Any]

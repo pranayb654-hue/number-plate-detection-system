@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -356,18 +357,89 @@ def prepare_synthetic_test_fixtures() -> Dict[str, Any]:
             "noise": 4,
             "body": (92, 118, 86),
         },
+        {
+            "filename": "syn_10_distant_pb10xy3421.jpg",
+            "scenario": "Distant Small Vehicle Plate",
+            "plates": [("PB10XY3421", (480, 420), (145, 34), (242, 244, 247), (18, 20, 24), False, 0.0)],
+            "dark": False,
+            "noise": 4,
+            "body": (76, 86, 102),
+            "scene_kind": "distant",
+        },
+        {
+            "filename": "syn_11_blurred_kl07cd5519.jpg",
+            "scenario": "Motion-Blurred Plate (Uncertain OCR Control)",
+            "plates": [("KL07CD5519", (480, 445), (275, 66), (242, 244, 247), (22, 24, 28), False, 0.0)],
+            "dark": False,
+            "noise": 5,
+            "blur_k": 5,
+            "body": (94, 72, 64),
+        },
+        {
+            "filename": "syn_12_crowded_traffic_3plates.jpg",
+            "scenario": "Crowded 3-Vehicle Traffic Scene (White + Yellow + EV)",
+            "plates": [
+                ("MH02AB1122", (180, 425), (175, 42), (242, 244, 247), (18, 20, 24), False, 0.0),
+                ("KA01CD3344", (480, 420), (185, 44), (246, 201, 42), (18, 20, 24), False, 0.0),
+                ("TN07EF5566", (785, 430), (180, 43), (28, 138, 72), (245, 248, 246), False, 0.0),
+            ],
+            "dark": False,
+            "noise": 4,
+            "body": (88, 96, 108),
+            "scene_kind": "crowded3",
+        },
+        {
+            "filename": "syn_13_angled_14deg_rj14uv9012.jpg",
+            "scenario": "Steep Angled Perspective Plate (14 deg)",
+            "plates": [("RJ14UV9012", (480, 445), (305, 72), (242, 244, 247), (18, 20, 24), False, 14.0)],
+            "dark": False,
+            "noise": 4,
+            "body": (60, 68, 82),
+        },
+        {
+            "filename": "syn_14_no_plate_bumper_taillights.jpg",
+            "scenario": "Negative Hard Control (Bumper, Chrome Trim & Red Taillights)",
+            "plates": [],
+            "dark": False,
+            "noise": 4,
+            "body": (118, 122, 128),
+            "scene_kind": "hard_negative_car",
+        },
     ]
 
     records: List[Dict[str, Any]] = []
     rng = np.random.default_rng(42)
 
     for spec in specs:
+        sk = spec.get("scene_kind")
         if spec["filename"] == "syn_08_multi_plate_scene.jpg":
             img = Image.new("RGB", (960, 640), (140, 148, 158))
             d = ImageDraw.Draw(img)
             d.rectangle([0, 320, 960, 640], fill=(75, 79, 85))
             d.rounded_rectangle([60, 180, 460, 510], radius=24, fill=(70, 82, 102), outline=(24, 26, 30), width=3)
             d.rounded_rectangle([490, 180, 890, 510], radius=24, fill=(112, 86, 74), outline=(24, 26, 30), width=3)
+        elif sk == "crowded3":
+            img = Image.new("RGB", (960, 640), (138, 146, 156))
+            d = ImageDraw.Draw(img)
+            d.rectangle([0, 300, 960, 640], fill=(72, 76, 82))
+            for cx1, cx2, col in ((35, 325, (72, 84, 104)), (340, 625, (112, 88, 72)), (640, 930, (66, 94, 78))):
+                d.rounded_rectangle([cx1, 210, cx2, 505], radius=20, fill=col, outline=(24, 26, 30), width=3)
+                d.rectangle([cx1 + 14, 340, cx1 + 58, 385], fill=(188, 28, 32))
+                d.rectangle([cx2 - 58, 340, cx2 - 14, 385], fill=(188, 28, 32))
+                d.rectangle([cx1 + 78, 355, cx2 - 78, 372], fill=(210, 214, 220))
+        elif sk == "distant":
+            img = Image.new("RGB", (960, 640), (156, 166, 178))
+            d = ImageDraw.Draw(img)
+            d.rectangle([0, 280, 960, 640], fill=(82, 86, 90))
+            d.rounded_rectangle([300, 260, 660, 480], radius=18, fill=spec["body"], outline=(24, 26, 30), width=3)
+            d.rectangle([330, 285, 630, 350], fill=(32, 42, 54))
+        elif sk == "hard_negative_car":
+            img = _draw_car_scene(body_color=spec["body"], dark_scene=False)
+            d = ImageDraw.Draw(img)
+            # Add bright red taillights & chrome bar explicitly with ZERO plate
+            d.rectangle([165, 325, 285, 385], fill=(195, 24, 32))
+            d.rectangle([675, 325, 795, 385], fill=(195, 24, 32))
+            d.rectangle([340, 345, 620, 368], fill=(224, 228, 232))
         elif spec["filename"] == "syn_09_negative_no_plate.jpg":
             img = Image.new("RGB", (960, 640), (150, 180, 210))
             d = ImageDraw.Draw(img)
@@ -388,6 +460,9 @@ def prepare_synthetic_test_fixtures() -> Dict[str, Any]:
             noise = rng.normal(0, spec["noise"], arr.shape).astype(np.int16)
             arr = arr + noise
         arr = np.clip(arr, 0, 255).astype(np.uint8)
+        if spec.get("blur_k"):
+            k = int(spec["blur_k"])
+            arr = cv2.GaussianBlur(arr, (k, k), sigmaX=1.6)
 
         out_path = syn_dir / spec["filename"]
         Image.fromarray(arr).save(out_path, quality=92)
@@ -402,6 +477,12 @@ def prepare_synthetic_test_fixtures() -> Dict[str, Any]:
                 "objects": objs,
             }
         )
+
+    # Mirror challenging samples cleanly to frontend/public/samples so UI buttons can load them directly
+    pub_samples = BASE_DIR / "frontend" / "public" / "samples"
+    if pub_samples.exists():
+        for rec in records:
+            shutil.copy2(BASE_DIR / rec["image_path"], pub_samples / Path(rec["image_path"]).name)
 
     manifest_path = ANN_DIR / "synthetic_manifest.json"
     payload = {

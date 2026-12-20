@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw, ImageFont
 
+from backend.evaluation.prepare_datasets import _draw_car_scene, _draw_synthetic_plate_on_vehicle
 from backend.main import app
 from backend.ocr.tesseract_ocr import recognize_plate_text
 from backend.preprocessing.pipeline import (
@@ -27,24 +28,31 @@ def _make_plate_vehicle_bytes(
     fmt: str = "JPEG",
     exif_rotate: bool = False,
 ) -> bytes:
-    w, h = 900, 600
-    img = Image.new("RGB", (w, h), (132, 144, 158))
-    draw = ImageDraw.Draw(img)
-    draw.rectangle([0, 310, w, h], fill=(74, 78, 84))
-    draw.rounded_rectangle([110, 140, 790, 490], radius=28, fill=(58, 72, 94), outline=(25, 28, 34), width=3)
-
-    try:
-        font = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 38)
-    except Exception:
-        font = ImageFont.load_default()
-
-    centers = [(450, 420)] if len(plates) == 1 else [(265, 420), (635, 420)]
-    for text, (cx, cy) in zip(plates, centers):
-        pw, ph = 290, 70
-        x1, y1 = cx - pw // 2, cy - ph // 2
-        draw.rectangle([x1, y1, x1 + pw, y1 + ph], fill=(244, 246, 248), outline=(28, 32, 38), width=3)
-        draw.rectangle([x1 + 4, y1 + 4, x1 + 26, y1 + ph - 5], fill=(24, 72, 168))
-        draw.text((x1 + 38, y1 + 14), text, fill=(16, 18, 22), font=font)
+    if len(plates) == 1:
+        img = _draw_car_scene(width=960, height=640, body_color=(74, 92, 118), dark_scene=False)
+        _draw_synthetic_plate_on_vehicle(
+            img,
+            plates[0],
+            center_xy=(480, 445),
+            plate_size=(310, 74),
+            bg_color=(242, 244, 247),
+            text_color=(18, 20, 24),
+        )
+    else:
+        img = Image.new("RGB", (960, 640), (140, 148, 158))
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 320, 960, 640], fill=(75, 79, 85))
+        d.rounded_rectangle([60, 180, 460, 510], radius=24, fill=(70, 82, 102), outline=(24, 26, 30), width=3)
+        d.rounded_rectangle([490, 180, 890, 510], radius=24, fill=(112, 86, 74), outline=(24, 26, 30), width=3)
+        for text, cx in zip(plates, (270, 690)):
+            _draw_synthetic_plate_on_vehicle(
+                img,
+                text,
+                center_xy=(cx, 420),
+                plate_size=(260, 64),
+                bg_color=(242, 244, 247),
+                text_color=(18, 20, 24),
+            )
 
     buf = io.BytesIO()
     if exif_rotate:
@@ -78,7 +86,9 @@ def test_health_and_info_endpoints():
     info = client.get("/api/info")
     assert info.status_code == 200
     idata = info.json()
-    assert idata["default_detector"] == "opencv_contour"
+    assert idata["default_detector"] == "yolo_plate"
+    assert "yolo_plate" in idata["detectors"]
+    assert "opencv_contour" in idata["detectors"]
     assert "JPG" in idata["supported_formats"]
 
 
@@ -127,7 +137,9 @@ def test_detect_single_plate_and_ocr_recognition():
     assert len(plate["bbox"]) == 4
     assert "KA" in plate["normalized_ocr_output"]
     assert "4821" in plate["normalized_ocr_output"]
+    assert plate["original_crop_image"].startswith("data:image/png;base64,")
     assert plate["cropped_plate_image"].startswith("data:image/png;base64,")
+    assert len(plate["ocr_variants_images"]) >= 7
     assert data["annotated_image"].startswith("data:image/jpeg;base64,")
 
 
@@ -235,3 +247,29 @@ def test_invalid_uploads_rejected():
     # Missing file
     missing = client.post("/api/detect")
     assert missing.status_code == 422
+
+
+def test_yolo_and_compare_endpoint_and_regression_screenshot():
+    syn_multi = Path(__file__).resolve().parent.parent.parent / "data" / "test" / "synthetic" / "syn_08_multi_plate_scene.jpg"
+    payload = syn_multi.read_bytes() if syn_multi.exists() else _make_plate_vehicle_bytes(["MH12DE1433", "DL1PA9021"], fmt="JPEG")
+    cmp_res = client.post("/api/detect/compare", files={"file": ("cmp.jpg", payload, "image/jpeg")})
+    assert cmp_res.status_code == 200
+    cdata = cmp_res.json()
+    assert cdata["yolo_result"]["detector_used"] == "yolo_plate"
+    assert cdata["opencv_result"]["detector_used"] == "opencv_contour"
+    assert cdata["yolo_result"]["num_plates_detected"] >= 2
+    first_plate = cdata["yolo_result"]["plates"][0]
+    assert first_plate["original_crop_image"].startswith("data:image/png;base64,")
+    assert "clahe_enhanced" in first_plate["ocr_variants_images"]
+    assert "bilateral_filtered" in first_plate["ocr_variants_images"]
+    assert "lightly_sharpened" in first_plate["ocr_variants_images"]
+
+    reg_path = Path(__file__).resolve().parent.parent.parent / "data" / "test" / "regression" / "Screenshot 2026-12-20 103026.png"
+    if reg_path.exists():
+        reg_res = client.post("/api/detect", files={"file": ("Screenshot 2026-12-20 103026.png", reg_path.read_bytes(), "image/png")})
+        assert reg_res.status_code == 200
+        rdata = reg_res.json()
+        assert rdata["detector_used"] == "yolo_plate"
+        assert rdata["num_plates_detected"] >= 3
+        # Ensure silver car right taillight (x > 520) is NOT falsely localized
+        assert all(p["bbox"][0] < 510 for p in rdata["plates"])

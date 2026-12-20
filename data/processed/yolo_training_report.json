@@ -1,0 +1,133 @@
+{
+  "model_architecture": "YOLO11n fine-tuned single-class license_plate",
+  "base_weights": "yolo11n.pt",
+  "dataset": "keremberke/license-plate-object-detection (CC BY 4.0) curated + Indian multi-vehicle augmentation",
+  "training_config": {
+    "epochs": 12,
+    "train_imgsz": 512,
+    "inference_onnx_imgsz": 640,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "cos_lr": true,
+    "train_duration_seconds": 2270.32
+  },
+  "weights": {
+    "pytorch_path": "backend/weights/plate_detector.pt",
+    "onnx_path": "backend/weights/plate_detector.onnx",
+    "onnx_size_mb": 10.17
+  },
+  "ultralytics_val_metrics": {
+    "precision": 0.8624,
+    "recall": 0.7732,
+    "mAP50": 0.8295,
+    "mAP50_95": 0.4673
+  },
+  "onnx_validation_threshold_tuning": {
+    "images_evaluated": 160,
+    "avg_onnx_inference_ms": 70.82,
+    "best_operating_point": {
+      "conf_threshold": 0.32,
+      "true_positives": 181,
+      "false_positives": 22,
+      "false_negatives": 53,
+      "precision": 0.8916,
+      "recall": 0.7735,
+      "f1_score": 0.8284,
+      "mean_iou": 0.7853,
+      "detection_success_rate": 0.925
+    },
+    "confidence_sweep": [
+      {
+        "conf_threshold": 0.18,
+        "true_positives": 189,
+        "false_positives": 50,
+        "false_negatives": 45,
+        "precision": 0.7908,
+        "recall": 0.8077,
+        "f1_score": 0.7992,
+        "mean_iou": 0.7843,
+        "detection_success_rate": 0.9563
+      },
+      {
+        "conf_threshold": 0.22,
+        "true_positives": 187,
+        "false_positives": 42,
+        "false_negatives": 47,
+        "precision": 0.8166,
+        "recall": 0.7991,
+        "f1_score": 0.8078,
+        "mean_iou": 0.7845,
+        "detection_success_rate": 0.9563
+      },
+      {
+        "conf_threshold": 0.25,
+        "true_positives": 184,
+        "false_positives": 34,
+        "false_negatives": 50,
+        "precision": 0.844,
+        "recall": 0.7863,
+        "f1_score": 0.8142,
+        "mean_iou": 0.7844,
+        "detection_success_rate": 0.9437
+      },
+      {
+        "conf_threshold": 0.28,
+        "true_positives": 183,
+        "false_positives": 28,
+        "false_negatives": 51,
+        "precision": 0.8673,
+        "recall": 0.7821,
+        "f1_score": 0.8225,
+        "mean_iou": 0.7856,
+        "detection_success_rate": 0.9375
+      },
+      {
+        "conf_threshold": 0.32,
+        "true_positives": 181,
+        "false_positives": 22,
+        "false_negatives": 53,
+        "precision": 0.8916,
+        "recall": 0.7735,
+        "f1_score": 0.8284,
+        "mean_iou": 0.7853,
+        "detection_success_rate": 0.925
+      },
+      {
+        "conf_threshold": 0.36,
+        "true_positives": 175,
+        "false_positives": 16,
+        "false_negatives": 59,
+        "precision": 0.9162,
+        "recall": 0.7479,
+        "f1_score": 0.8235,
+        "mean_iou": 0.7896,
+        "detection_success_rate": 0.9062
+      },
+      {
+        "conf_threshold": 0.42,
+        "true_positives": 163,
+        "false_positives": 12,
+        "false_negatives": 71,
+        "precision": 0.9314,
+        "recall": 0.6966,
+        "f1_score": 0.7971,
+        "mean_iou": 0.7921,
+        "detection_success_rate": 0.8562
+      }
+    ]
+  },
+  "held_out_test_882_evaluation": {
+    "conf_threshold": 0.32,
+    "true_positives": 799,
+    "false_positives": 57,
+    "false_negatives": 103,
+    "precision": 0.9334,
+    "recall": 0.8858,
+    "f1_score": 0.909,
+    "mean_iou": 0.8044,
+    "detection_success_rate": 0.8957
+  },
+  "held_out_test_avg_onnx_ms": 66.66,
+  "recommended_conf_threshold": 0.32,
+  "recommended_nms_iou": 0.45
+}

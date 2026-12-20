@@ -1,6 +1,8 @@
 import type {
   BatchDetectResponse,
+  CompareDetectorsResponse,
   DetectResponse,
+  DetectorName,
   DirectOCRResponse,
   EvaluationReport,
   HealthStatus,
@@ -109,13 +111,32 @@ export async function fetchEvaluationReport(): Promise<EvaluationReport> {
 
 export async function detectPlate(
   file: File,
-  maxPlates = 5
+  maxPlates = 8,
+  detector: DetectorName = "yolo_plate"
 ): Promise<DetectResponse> {
   const ready = await prepareUploadFile(file);
   const form = new FormData();
   form.append("file", ready);
   const res = await fetch(
-    `${resolveApiBaseUrl()}/api/detect?detector=opencv_contour&max_plates=${maxPlates}`,
+    `${resolveApiBaseUrl()}/api/detect?detector=${encodeURIComponent(detector)}&max_plates=${maxPlates}`,
+    {
+      method: "POST",
+      body: form,
+    }
+  );
+  if (!res.ok) throw new Error(await parseErrorMessage(res));
+  return res.json();
+}
+
+export async function compareDetectors(
+  file: File,
+  maxPlates = 8
+): Promise<CompareDetectorsResponse> {
+  const ready = await prepareUploadFile(file);
+  const form = new FormData();
+  form.append("file", ready);
+  const res = await fetch(
+    `${resolveApiBaseUrl()}/api/detect/compare?max_plates=${maxPlates}`,
     {
       method: "POST",
       body: form,
@@ -126,7 +147,8 @@ export async function detectPlate(
 }
 
 export async function detectBatchPlates(
-  files: File[]
+  files: File[],
+  detector: DetectorName = "yolo_plate"
 ): Promise<BatchDetectResponse> {
   const prepared = await Promise.all(files.map((f) => prepareUploadFile(f)));
   const MAX_CHUNK_BYTES = 3.2 * 1024 * 1024;
@@ -161,7 +183,7 @@ export async function detectBatchPlates(
       form.append("files", file);
     }
     const res = await fetch(
-      `${resolveApiBaseUrl()}/api/detect/batch?detector=opencv_contour`,
+      `${resolveApiBaseUrl()}/api/detect/batch?detector=${encodeURIComponent(detector)}`,
       {
         method: "POST",
         body: form,

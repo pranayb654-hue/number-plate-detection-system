@@ -387,7 +387,7 @@ class OpenCVContourPlateDetector(BasePlateDetector):
         for item in scored:
             score, bbox, _poly, _strat, _bk, char_count, _ed = item
             # Prune weak noisy bumper/grille candidates far below the strongest plate
-            if kept and (score < max(0.58, top_score * 0.78) or char_count < 4):
+            if kept and (score < max(0.50, top_score * 0.62) or char_count < 3):
                 continue
             duplicate = False
             for k in kept:

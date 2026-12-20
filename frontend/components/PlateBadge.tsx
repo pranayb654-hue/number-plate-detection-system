@@ -92,24 +92,24 @@ export function PlateBadge({ plate, onCorrectionChange }: PlateBadgeProps) {
                 </span>
               )}
               <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-medium border ${
+                className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold border ${
                   plate.ocr_status === "success"
-                    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
                     : plate.ocr_status === "uncertain"
-                      ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                      : "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                      ? "bg-amber-500/20 text-amber-300 border-amber-500/50"
+                      : "bg-rose-500/20 text-rose-300 border-rose-500/50"
                 }`}
               >
                 {plate.ocr_status === "success"
-                  ? "OCR High Confidence"
+                  ? "GREEN · Plate Detected & OCR Reliable"
                   : plate.ocr_status === "uncertain"
-                    ? "OCR Uncertain — Review Suggested"
-                    : "OCR Failed"}
+                    ? "YELLOW · Plate Detected — OCR Uncertain (Review)"
+                    : "RED · OCR Failed (Manual Entry Needed)"}
               </span>
             </div>
             <p className="text-xs text-muted font-mono mt-0.5">
-              BBox [{plate.bbox.join(", ")}] · AR {plate.aspect_ratio} · Det{" "}
-              {plate.detection_confidence.toFixed(1)}% · Cue: {plate.strategy}
+              Method: {plate.detector_method || plate.strategy} · BBox [{plate.bbox.join(", ")}] · AR {plate.aspect_ratio} · Det Conf{" "}
+              {plate.detection_confidence.toFixed(1)}%
             </p>
           </div>
         </div>
@@ -249,12 +249,19 @@ export function PlateBadge({ plate, onCorrectionChange }: PlateBadgeProps) {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <span className="text-muted">
-                  OCR Confidence:{" "}
+                  Det Conf:{" "}
+                  <strong className="text-emerald-400">
+                    {plate.detection_confidence.toFixed(1)}%
+                  </strong>
+                </span>
+                <span className="text-muted" title="Raw Tesseract LSTM word score — not a calibrated statistical probability">
+                  OCR Raw Score:{" "}
                   <strong className="text-[var(--text-primary)]">
                     {plate.ocr_confidence.toFixed(1)}%
-                  </strong>
+                  </strong>{" "}
+                  <span className="text-[10px] opacity-75">(uncalibrated)</span>
                 </span>
                 {plate.best_variant && (
                   <span className="text-muted">
@@ -265,6 +272,11 @@ export function PlateBadge({ plate, onCorrectionChange }: PlateBadgeProps) {
                   </span>
                 )}
               </div>
+              {plate.error_message && (
+                <p className="text-[11px] font-medium text-amber-300 pt-0.5">
+                  {plate.error_message}
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -298,39 +310,65 @@ export function PlateBadge({ plate, onCorrectionChange }: PlateBadgeProps) {
         )}
       </div>
 
-      {/* 4-Stage Cropped Plate Comparison Strip */}
-      <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
-          Extracted Plate Image Stages
+      {/* Original Crop, Processed Crop & All 7 OCR Preprocessing Variants */}
+      <div className="space-y-4">
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
+            Cropped Plate & Selected OCR Input Stages
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { label: "1. Original Crop (Unrectified)", src: plate.original_crop_image || plate.cropped_plate_image },
+              { label: "2. Processed Plate Crop", src: plate.cropped_plate_image },
+              { label: "3. Original Grayscale", src: plate.grayscale_plate_image },
+              {
+                label: `4. Best OCR Input (${plate.best_variant || "otsu"})`,
+                src: plate.final_ocr_input_image,
+              },
+            ].map((item) => (
+              <div key={item.label} className="elevated-card rounded-xl p-2.5 space-y-1.5">
+                <div className="text-[11px] font-medium text-muted truncate">
+                  {item.label}
+                </div>
+                <div className="h-20 rounded-lg bg-slate-950/70 flex items-center justify-center overflow-hidden p-1">
+                  {item.src ? (
+                    <img
+                      src={item.src}
+                      alt={item.label}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  ) : (
+                    <span className="text-[11px] text-muted">Unavailable</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {[
-            { label: "1. Cropped Plate", src: plate.cropped_plate_image },
-            { label: "2. Grayscale Upscaled", src: plate.grayscale_plate_image },
-            { label: "3. Otsu Binary", src: plate.threshold_plate_image },
-            {
-              label: `4. Final OCR Input (${plate.best_variant || "otsu"})`,
-              src: plate.final_ocr_input_image,
-            },
-          ].map((item) => (
-            <div key={item.label} className="elevated-card rounded-xl p-2.5 space-y-1.5">
-              <div className="text-[11px] font-medium text-muted truncate">
-                {item.label}
-              </div>
-              <div className="h-20 rounded-lg bg-slate-950/70 flex items-center justify-center overflow-hidden p-1">
-                {item.src ? (
-                  <img
-                    src={item.src}
-                    alt={item.label}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                ) : (
-                  <span className="text-[11px] text-muted">Unavailable</span>
-                )}
-              </div>
+
+        {plate.ocr_variants_images && Object.keys(plate.ocr_variants_images).length > 0 && (
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+              All Generated OCR Preprocessing Variants ({Object.keys(plate.ocr_variants_images).length})
             </div>
-          ))}
-        </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {Object.entries(plate.ocr_variants_images).map(([vKey, vSrc]) => (
+                <div key={vKey} className="elevated-card rounded-xl p-2 space-y-1">
+                  <div className="text-[10px] font-mono text-sky-300 truncate">
+                    {vKey.replace(/_/g, " ")}
+                  </div>
+                  <div className="h-16 rounded-lg bg-slate-950/70 flex items-center justify-center overflow-hidden p-1">
+                    {vSrc ? (
+                      <img src={vSrc} alt={vKey} className="max-h-full max-w-full object-contain" />
+                    ) : (
+                      <span className="text-[10px] text-muted">—</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Indian Format Validation & Uncertain Characters */}

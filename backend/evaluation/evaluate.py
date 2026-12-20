@@ -13,7 +13,6 @@ if str(BASE_DIR) not in sys.path:
 
 from backend.detection.registry import get_detector
 from backend.evaluation.metrics import (
-    compute_bbox_iou,
     compute_detection_summary,
     compute_ocr_summary,
     match_detections,
@@ -25,14 +24,21 @@ from backend.validation.indian_plates import normalize_plate_text
 
 ANN_DIR = BASE_DIR / "data" / "annotations"
 OUT_REPORT = BASE_DIR / "data" / "processed" / "evaluation_report.json"
+POST_TRAIN_VERIF = BASE_DIR / "data" / "processed" / "post_training_detection_verification.json"
+REGRESSION_IMG = BASE_DIR / "data" / "test" / "regression" / "Screenshot 2026-12-20 103026.png"
 
 
-def evaluate_full_vehicle_manifest(manifest_path: Path, iou_threshold: float = 0.5) -> Dict[str, Any]:
+def evaluate_full_vehicle_manifest(
+    manifest_path: Path,
+    detector_name: str = "yolo_plate",
+    iou_threshold: float = 0.5,
+    run_ocr: bool = True,
+) -> Dict[str, Any]:
     if not manifest_path.exists():
         return {"available": False}
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    detector = get_detector("opencv_contour")
+    detector = get_detector(detector_name)
 
     tp_total = 0
     fp_total = 0
@@ -55,7 +61,7 @@ def evaluate_full_vehicle_manifest(manifest_path: Path, iou_threshold: float = 0
         raw_bytes = img_path.read_bytes()
         t0 = time.perf_counter()
         image_bgr, exif_transposed, _ = load_image_from_bytes(raw_bytes)
-        det_res = detector.detect(image_bgr, exif_transposed=exif_transposed, max_plates=5)
+        det_res = detector.detect(image_bgr, exif_transposed=exif_transposed, max_plates=8)
 
         pred_boxes = [list(c.bbox) for c in det_res.candidates]
         gt_objs = rec.get("objects", [])
@@ -72,33 +78,32 @@ def evaluate_full_vehicle_manifest(manifest_path: Path, iou_threshold: float = 0
             if tp > 0:
                 images_detected_hit += 1
 
-        # End-to-end OCR on matched detections that have ground-truth text
         matched_ocr_sample = ""
-        for pi, gi, iou in matched_pairs:
-            gt_text = normalize_plate_text(gt_objs[gi].get("plate_text", ""))
-            if gt_text:
-                ocr_res = recognize_plate_text(det_res.candidates[pi].cropped_bgr, aspect_ratio=det_res.candidates[pi].aspect_ratio)
-                ocr_pairs_end_to_end.append((ocr_res.normalized_text, gt_text))
-                matched_ocr_sample = ocr_res.normalized_text
+        if run_ocr:
+            for pi, gi, iou in matched_pairs:
+                gt_text = normalize_plate_text(gt_objs[gi].get("plate_text", ""))
+                if gt_text:
+                    ocr_res = recognize_plate_text(det_res.candidates[pi].cropped_bgr, aspect_ratio=det_res.candidates[pi].aspect_ratio)
+                    ocr_pairs_end_to_end.append((ocr_res.normalized_text, gt_text))
+                    matched_ocr_sample = ocr_res.normalized_text
 
-        # Also evaluate OCR directly on ground-truth crops when text GT exists (isolates OCR from localization)
-        h_img, w_img = image_bgr.shape[:2]
-        for obj in gt_objs:
-            gt_text = normalize_plate_text(obj.get("plate_text", ""))
-            if not gt_text:
-                continue
-            gx1, gy1, gx2, gy2 = [int(round(v)) for v in obj["bbox"]]
-            gx1, gy1 = max(0, gx1), max(0, gy1)
-            gx2, gy2 = min(w_img, gx2), min(h_img, gy2)
-            if gx2 - gx1 >= 16 and gy2 - gy1 >= 8:
-                crop = image_bgr[gy1:gy2, gx1:gx2]
-                crop_ocr = recognize_plate_text(crop)
-                ocr_pairs_on_gt_crops.append((crop_ocr.normalized_text, gt_text))
+            h_img, w_img = image_bgr.shape[:2]
+            for obj in gt_objs:
+                gt_text = normalize_plate_text(obj.get("plate_text", ""))
+                if not gt_text:
+                    continue
+                gx1, gy1, gx2, gy2 = [int(round(v)) for v in obj["bbox"]]
+                gx1, gy1 = max(0, gx1), max(0, gy1)
+                gx2, gy2 = min(w_img, gx2), min(h_img, gy2)
+                if gx2 - gx1 >= 16 and gy2 - gy1 >= 8:
+                    crop = image_bgr[gy1:gy2, gx1:gx2]
+                    crop_ocr = recognize_plate_text(crop)
+                    ocr_pairs_on_gt_crops.append((crop_ocr.normalized_text, gt_text))
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         latencies_ms.append(elapsed_ms)
 
-        if len(per_image_samples) < 15:
+        if len(per_image_samples) < 20:
             per_image_samples.append(
                 {
                     "id": rec.get("id"),
@@ -123,6 +128,7 @@ def evaluate_full_vehicle_manifest(manifest_path: Path, iou_threshold: float = 0
 
     return {
         "available": True,
+        "detector": detector_name,
         "dataset_name": manifest.get("dataset_name"),
         "source": manifest.get("source"),
         "url": manifest.get("url"),
@@ -146,6 +152,7 @@ def evaluate_cropped_ocr_manifest(manifest_path: Path, limit: int = 100) -> Dict
     pairs: List[Tuple[str, str]] = []
     latencies: List[float] = []
     samples: List[Dict[str, Any]] = []
+    status_counts = {"success": 0, "uncertain": 0, "failed": 0}
 
     for rec in manifest.get("records", [])[:limit]:
         img_path = BASE_DIR / rec["image_path"]
@@ -158,6 +165,7 @@ def evaluate_cropped_ocr_manifest(manifest_path: Path, limit: int = 100) -> Dict
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         latencies.append(elapsed_ms)
         pairs.append((ocr_res.normalized_text, gt_text))
+        status_counts[ocr_res.status] = status_counts.get(ocr_res.status, 0) + 1
         if len(samples) < 15:
             samples.append(
                 {
@@ -166,10 +174,15 @@ def evaluate_cropped_ocr_manifest(manifest_path: Path, limit: int = 100) -> Dict
                     "predicted": ocr_res.normalized_text,
                     "exact_match": ocr_res.normalized_text == gt_text,
                     "confidence": ocr_res.confidence,
+                    "status": ocr_res.status,
                     "best_variant": ocr_res.best_variant,
                     "latency_ms": elapsed_ms,
                 }
             )
+
+    summary = compute_ocr_summary(pairs)
+    summary["ocr_failure_rate"] = round(status_counts["failed"] / max(1, len(pairs)), 4)
+    summary["ocr_uncertain_rate"] = round(status_counts["uncertain"] / max(1, len(pairs)), 4)
 
     return {
         "available": True,
@@ -178,25 +191,94 @@ def evaluate_cropped_ocr_manifest(manifest_path: Path, limit: int = 100) -> Dict
         "url": manifest.get("url"),
         "is_synthetic": False,
         "average_ocr_time_ms": round(sum(latencies) / max(1, len(latencies)), 2),
-        "ocr_metrics": compute_ocr_summary(pairs),
+        "ocr_metrics": summary,
+        "status_breakdown": status_counts,
         "sample_predictions": samples,
     }
 
 
+def evaluate_regression_screenshot() -> Dict[str, Any]:
+    if not REGRESSION_IMG.exists():
+        return {"available": False}
+    raw = REGRESSION_IMG.read_bytes()
+    im, ex, _ = load_image_from_bytes(raw)
+    out: Dict[str, Any] = {"available": True, "image": "Screenshot 2026-12-20 103026.png", "results": {}}
+    for det_name in ("yolo_plate", "opencv_contour"):
+        det = get_detector(det_name)
+        t0 = time.perf_counter()
+        dres = det.detect(im, exif_transposed=ex, max_plates=8)
+        det_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        plates = []
+        for cand in dres.candidates:
+            ores = recognize_plate_text(cand.cropped_bgr, aspect_ratio=cand.aspect_ratio)
+            plates.append(
+                {
+                    "plate_id": cand.plate_id,
+                    "bbox": list(cand.bbox),
+                    "det_confidence": round(cand.confidence * 100.0, 2),
+                    "raw_ocr": ores.raw_text,
+                    "normalized_ocr": ores.normalized_text,
+                    "ocr_status": ores.status,
+                    "ocr_confidence": ores.confidence,
+                    "alternatives": ores.validation.alternative_candidates,
+                }
+            )
+        out["results"][det_name] = {
+            "num_detections": len(plates),
+            "detection_latency_ms": det_ms,
+            "plates": plates,
+        }
+    return out
+
+
 def main() -> None:
+    post_verif = {}
+    if POST_TRAIN_VERIF.exists():
+        post_verif = json.loads(POST_TRAIN_VERIF.read_text(encoding="utf-8"))
+
+    yolo_datacluster = evaluate_full_vehicle_manifest(
+        ANN_DIR / "datacluster_manifest.json", detector_name="yolo_plate", run_ocr=True
+    )
+    opencv_datacluster = evaluate_full_vehicle_manifest(
+        ANN_DIR / "datacluster_manifest.json", detector_name="opencv_contour", run_ocr=False
+    )
+
+    yolo_syn = evaluate_full_vehicle_manifest(
+        ANN_DIR / "synthetic_manifest.json", detector_name="yolo_plate", run_ocr=True
+    )
+    opencv_syn = evaluate_full_vehicle_manifest(
+        ANN_DIR / "synthetic_manifest.json", detector_name="opencv_contour", run_ocr=False
+    )
+
+    zenitsu_ocr = evaluate_cropped_ocr_manifest(ANN_DIR / "zenitsu09_ocr_manifest.json", limit=100)
+    reg_103026 = evaluate_regression_screenshot()
+
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "methodology": {
-            "detector": "OpenCV Multi-Cue Contour Localization (Blackhat/Tophat + Sobel-X + Canny + Adaptive)",
-            "ocr": "Tesseract 5 LSTM (--oem 1) with multi-variant preprocessing & Indian format scoring",
+            "detector": "Fine-Tuned YOLO11n (512px ONNX Runtime CPU) + OpenCV Multi-Cue Contour Comparison",
+            "ocr": "Tesseract 5 LSTM (--oem 1) across 7 canonical + frame-cleaned variants (PSM 7, 8, 13, 6, 11)",
             "disclaimer": (
-                "Real-world dataset results and synthetic test fixture results are strictly separated. "
-                "Contour-based localization accuracy reflects classical CV heuristics without deep object detectors."
+                "Real-world evaluation datasets (keremberke 882-test, DataCluster 47 Indian HD, zenitsu09 100 crops) "
+                "are strictly separated from controlled synthetic fixtures. Tesseract confidences reflect raw engine "
+                "scores and are not calibrated probabilities."
             ),
         },
-        "real_world_vehicle_detection": evaluate_full_vehicle_manifest(ANN_DIR / "datacluster_manifest.json"),
-        "real_world_cropped_ocr": evaluate_cropped_ocr_manifest(ANN_DIR / "zenitsu09_ocr_manifest.json", limit=100),
-        "synthetic_test_fixtures": evaluate_full_vehicle_manifest(ANN_DIR / "synthetic_manifest.json"),
+        "real_world_vehicle_detection": yolo_datacluster,
+        "detector_comparison": {
+            "real_world_held_out_test_882": post_verif.get("section_A_held_out_test_882"),
+            "pytorch_vs_onnx_validation": post_verif.get("section_B_pytorch_vs_onnx_validation"),
+            "leakage_audit": post_verif.get("leakage_audit"),
+            "datacluster_47_yolo": yolo_datacluster.get("detection_metrics"),
+            "datacluster_47_yolo_ms": yolo_datacluster.get("average_processing_time_ms"),
+            "datacluster_47_opencv": opencv_datacluster.get("detection_metrics"),
+            "datacluster_47_opencv_ms": opencv_datacluster.get("average_processing_time_ms"),
+            "synthetic_yolo": yolo_syn.get("detection_metrics"),
+            "synthetic_opencv": opencv_syn.get("detection_metrics"),
+        },
+        "real_world_cropped_ocr": zenitsu_ocr,
+        "synthetic_test_fixtures": yolo_syn,
+        "regression_multi_vehicle_103026": reg_103026,
     }
 
     OUT_REPORT.parent.mkdir(parents=True, exist_ok=True)

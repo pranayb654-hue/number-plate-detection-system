@@ -12,7 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { detectBatchPlates } from "@/services/api";
-import type { BatchDetectResponse } from "@/lib/types";
+import type { BatchDetectResponse, DetectorName } from "@/lib/types";
 
 interface BatchProcessorProps {
   onBatchCompleted?: (result: BatchDetectResponse) => void;
@@ -21,6 +21,7 @@ interface BatchProcessorProps {
 export function BatchProcessor({ onBatchCompleted }: BatchProcessorProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<File[]>([]);
+  const [detector, setDetector] = useState<DetectorName>("yolo_plate");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [batchResult, setBatchResult] = useState<BatchDetectResponse | null>(
@@ -50,7 +51,7 @@ export function BatchProcessor({ onBatchCompleted }: BatchProcessorProps) {
     setLoading(true);
     setError(null);
     try {
-      const res = await detectBatchPlates(files);
+      const res = await detectBatchPlates(files, detector);
       setBatchResult(res);
       onBatchCompleted?.(res);
     } catch (err) {
@@ -145,14 +146,25 @@ export function BatchProcessor({ onBatchCompleted }: BatchProcessorProps) {
               Batch ANPR Processing
             </h2>
             <p className="text-sm text-muted">
-              Queue up to 20 vehicle images for sequential OpenCV localization
-              and Tesseract OCR, then export structured CSV or JSON reports.
+              Queue up to 20 vehicle images for sequential YOLO11n ONNX or OpenCV
+              localization and Tesseract 5 LSTM OCR, then export CSV or JSON reports.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            In-memory only · No permanent image storage
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Batch detector model"
+              value={detector}
+              onChange={(e) => setDetector(e.target.value as DetectorName)}
+              className="text-xs px-3 py-1.5 rounded-lg elevated-card bg-slate-950/70 border border-[var(--border-subtle)] font-semibold"
+            >
+              <option value="yolo_plate">YOLO11n ONNX (Default)</option>
+              <option value="opencv_contour">OpenCV Contour Baseline</option>
+            </select>
+            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              In-memory only · No permanent image storage
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

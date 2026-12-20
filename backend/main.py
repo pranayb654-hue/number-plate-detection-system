@@ -31,7 +31,7 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     description=(
         "Automated Indian Vehicle Number Plate Detection & Recognition API using "
-        "OpenCV Contour Localization, Adaptive Preprocessing, and Tesseract LSTM OCR."
+        "Fine-Tuned YOLO11n (ONNX Runtime CPU), OpenCV Contour Comparison, Adaptive Preprocessing, and Tesseract 5 LSTM OCR."
     ),
     lifespan=lifespan,
 )

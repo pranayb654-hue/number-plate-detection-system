@@ -47,12 +47,15 @@ export interface DetectedPlate {
   edge_density: number;
   character_component_count: number;
   strategy: string;
+  detector_method?: string;
   perspective_corrected: boolean;
   score_breakdown: Record<string, number>;
+  original_crop_image?: string;
   cropped_plate_image: string;
   grayscale_plate_image: string;
   threshold_plate_image: string;
   final_ocr_input_image: string;
+  ocr_variants_images?: Record<string, string>;
   ocr_status: "success" | "uncertain" | "failed";
   raw_ocr_output: string;
   normalized_ocr_output: string;
@@ -185,18 +188,53 @@ export interface SessionStats {
   privacy_notice: string;
 }
 
+export type DetectorName = "yolo_plate" | "opencv_contour";
+
+export interface CompareDetectorsResponse {
+  filename: string;
+  yolo_result: DetectResponse;
+  opencv_result: DetectResponse;
+  comparison_summary: {
+    yolo_plates_detected: number;
+    opencv_plates_detected: number;
+    yolo_processing_time_ms: number;
+    opencv_processing_time_ms: number;
+    yolo_reliable_ocr_count: number;
+    opencv_reliable_ocr_count: number;
+  };
+}
+
 export interface HealthStatus {
   status: string;
   api: string;
   tesseract_available: boolean;
   tesseract_version: string | null;
+  yolo_onnx_available?: boolean;
+  onnx_providers?: string[];
   detectors: string[];
+  default_detector?: string;
   store_uploads: boolean;
   log_plate_text: boolean;
 }
 
+export interface DetectionMetricSummary {
+  true_positives: number;
+  false_positives: number;
+  false_negatives: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  mean_iou: number;
+  detection_success_rate: number;
+  mAP50?: number;
+  mAP50_95?: number;
+  avg_detection_latency_ms?: number;
+  p95_detection_latency_ms?: number;
+}
+
 export interface EvaluationDatasetBlock {
   available: boolean;
+  detector?: string;
   dataset_name?: string;
   source?: string;
   url?: string;
@@ -207,19 +245,11 @@ export interface EvaluationDatasetBlock {
   iou_threshold?: number;
   average_processing_time_ms?: number;
   average_ocr_time_ms?: number;
-  detection_metrics?: {
-    true_positives: number;
-    false_positives: number;
-    false_negatives: number;
-    precision: number;
-    recall: number;
-    f1_score: number;
-    mean_iou: number;
-    detection_success_rate: number;
-  };
+  detection_metrics?: DetectionMetricSummary;
   ocr_end_to_end_metrics?: Record<string, number>;
   ocr_gt_crop_metrics?: Record<string, number>;
   ocr_metrics?: Record<string, number>;
+  status_breakdown?: Record<string, number>;
   sample_predictions?: Array<Record<string, unknown>>;
 }
 
@@ -232,7 +262,36 @@ export interface EvaluationReport {
     disclaimer: string;
   };
   real_world_vehicle_detection?: EvaluationDatasetBlock;
+  detector_comparison?: {
+    real_world_held_out_test_882?: DetectionMetricSummary & { images_evaluated?: number; input_size?: number; conf_threshold?: number };
+    pytorch_vs_onnx_validation?: Record<string, Record<string, number>>;
+    leakage_audit?: { counts: Record<string, number>; pair_audit: Record<string, Record<string, number>> };
+    datacluster_47_yolo?: DetectionMetricSummary;
+    datacluster_47_yolo_ms?: number;
+    datacluster_47_opencv?: DetectionMetricSummary;
+    datacluster_47_opencv_ms?: number;
+    synthetic_yolo?: DetectionMetricSummary;
+    synthetic_opencv?: DetectionMetricSummary;
+  };
   real_world_cropped_ocr?: EvaluationDatasetBlock;
   synthetic_test_fixtures?: EvaluationDatasetBlock;
+  regression_multi_vehicle_103026?: {
+    available: boolean;
+    image?: string;
+    results?: Record<string, {
+      num_detections: number;
+      detection_latency_ms: number;
+      plates: Array<{
+        plate_id: number;
+        bbox: number[];
+        det_confidence: number;
+        raw_ocr: string;
+        normalized_ocr: string;
+        ocr_status: string;
+        ocr_confidence: number;
+        alternatives: string[];
+      }>;
+    }>;
+  };
   message?: string;
 }

@@ -6,6 +6,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
   Line,
   LineChart,
   Pie,
@@ -15,7 +16,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { BarChart3, CheckCircle2, Database, RefreshCw } from "lucide-react";
+import { BarChart3, Database, GitCompare, RefreshCw } from "lucide-react";
 import type { EvaluationReport, SessionStats } from "@/lib/types";
 
 interface AnalyticsViewProps {
@@ -45,6 +46,37 @@ export function AnalyticsView({
   const realDet = evaluation?.real_world_vehicle_detection;
   const realOcr = evaluation?.real_world_cropped_ocr;
   const synEval = evaluation?.synthetic_test_fixtures;
+  const detComp = evaluation?.detector_comparison;
+  const dcYolo = detComp?.datacluster_47_yolo;
+  const dcOcv = detComp?.datacluster_47_opencv;
+  const held882 = detComp?.real_world_held_out_test_882;
+  const reg103026 = evaluation?.regression_multi_vehicle_103026;
+
+  const dcComparisonChart =
+    dcYolo && dcOcv
+      ? [
+          {
+            metric: "Precision %",
+            OpenCV: Number((dcOcv.precision * 100).toFixed(1)),
+            YOLO11n: Number((dcYolo.precision * 100).toFixed(1)),
+          },
+          {
+            metric: "Recall %",
+            OpenCV: Number((dcOcv.recall * 100).toFixed(1)),
+            YOLO11n: Number((dcYolo.recall * 100).toFixed(1)),
+          },
+          {
+            metric: "F1 Score %",
+            OpenCV: Number((dcOcv.f1_score * 100).toFixed(1)),
+            YOLO11n: Number((dcYolo.f1_score * 100).toFixed(1)),
+          },
+          {
+            metric: "Mean IoU %",
+            OpenCV: Number((dcOcv.mean_iou * 100).toFixed(1)),
+            YOLO11n: Number((dcYolo.mean_iou * 100).toFixed(1)),
+          },
+        ]
+      : [];
 
   return (
     <div className="space-y-6">
@@ -308,11 +340,11 @@ export function AnalyticsView({
                   </span>
                 </div>
                 <p className="text-xs font-medium">
-                  {synEval.dataset_name} — reported separately from real-world data
+                  {synEval.dataset_name} — strictly separated from real-world benchmarks
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-muted">Det F1:</span>{" "}
+                    <span className="text-muted">YOLO Det F1:</span>{" "}
                     <strong className="font-mono">
                       {(synEval.detection_metrics.f1_score * 100).toFixed(1)}%
                     </strong>
@@ -341,6 +373,134 @@ export function AnalyticsView({
           </div>
         )}
       </div>
+
+      {/* Computer Vision Detection Comparison (OpenCV vs Fine-Tuned YOLO11n) */}
+      {evaluation?.available && detComp && (
+        <div className="surface-card rounded-2xl p-6 space-y-5 border border-emerald-500/20">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-bold flex items-center gap-2">
+                <GitCompare className="w-5 h-5 text-emerald-400" />
+                Computer Vision Detection Comparison
+              </h3>
+              <p className="text-xs text-muted mt-0.5">
+                Quantitative benchmark comparing Classical OpenCV Contour Heuristics against
+                Fine-Tuned YOLO11n (512px ONNX Runtime CPU) on real annotated test datasets.
+              </p>
+            </div>
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg elevated-card text-emerald-300">
+              {evaluation.methodology?.detector}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Held-Out 882 Real Test Set + DataCluster 47 Side-by-Side Table */}
+            <div className="lg:col-span-7 space-y-4">
+              {held882 && (
+                <div className="elevated-card rounded-xl p-4 space-y-2.5 border-l-4 border-l-emerald-500">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase text-emerald-400">
+                      Held-Out Real Test Set (keremberke · {held882.images_evaluated} images)
+                    </span>
+                    <span className="text-[11px] font-mono text-muted">
+                      ONNX 512px · {held882.avg_detection_latency_ms} ms/img
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs pt-1">
+                    {[
+                      { k: "Precision", v: `${(held882.precision * 100).toFixed(1)}%` },
+                      { k: "Recall", v: `${(held882.recall * 100).toFixed(1)}%` },
+                      { k: "F1-Score", v: `${(held882.f1_score * 100).toFixed(1)}%` },
+                      { k: "mAP@0.5", v: `${((held882.mAP50 ?? 0) * 100).toFixed(1)}%` },
+                      { k: "mAP@.5:.95", v: `${((held882.mAP50_95 ?? 0) * 100).toFixed(1)}%` },
+                      { k: "Mean IoU", v: held882.mean_iou.toFixed(3) },
+                    ].map((m) => (
+                      <div key={m.k} className="rounded-lg bg-slate-950/50 p-2 border border-[var(--border-subtle)]">
+                        <div className="text-[10px] text-muted">{m.k}</div>
+                        <div className="font-mono font-bold text-emerald-300">{m.v}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {dcYolo && dcOcv && (
+                <div className="elevated-card rounded-xl p-4 overflow-x-auto">
+                  <div className="text-xs font-semibold mb-2.5">
+                    Real Indian Dataset Comparison (DataCluster Labs · 47 HD Photos, 52 Annotated Boxes)
+                  </div>
+                  <table className="w-full text-xs">
+                    <thead className="text-muted border-b border-[var(--border-subtle)]">
+                      <tr>
+                        <th className="text-left py-2">Detector Method</th>
+                        <th className="text-right py-2">Precision</th>
+                        <th className="text-right py-2">Recall</th>
+                        <th className="text-right py-2">F1 Score</th>
+                        <th className="text-right py-2">Mean IoU</th>
+                        <th className="text-right py-2">False Positives</th>
+                        <th className="text-right py-2">Latency</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)] font-mono">
+                      <tr>
+                        <td className="py-2 font-sans font-semibold text-amber-300">OpenCV Contour Baseline</td>
+                        <td className="text-right py-2">{(dcOcv.precision * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2">{(dcOcv.recall * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2">{(dcOcv.f1_score * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2">{dcOcv.mean_iou.toFixed(3)}</td>
+                        <td className="text-right py-2 text-rose-400">{dcOcv.false_positives}</td>
+                        <td className="text-right py-2">{detComp.datacluster_47_opencv_ms ?? "—"} ms</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 font-sans font-semibold text-emerald-400">Fine-Tuned YOLO11n ONNX</td>
+                        <td className="text-right py-2 text-emerald-300">{(dcYolo.precision * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2">{(dcYolo.recall * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2 text-emerald-300">{(dcYolo.f1_score * 100).toFixed(1)}%</td>
+                        <td className="text-right py-2">{dcYolo.mean_iou.toFixed(3)}</td>
+                        <td className="text-right py-2 text-emerald-300">{dcYolo.false_positives}</td>
+                        <td className="text-right py-2">{detComp.datacluster_47_yolo_ms ?? "—"} ms</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            {/* Chart Comparison */}
+            <div className="lg:col-span-5 elevated-card rounded-xl p-4 flex flex-col justify-between">
+              <div className="text-xs font-semibold mb-2">
+                OpenCV Contour vs. YOLO11n ONNX (DataCluster Indian Real Set)
+              </div>
+              <div className="h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={dcComparisonChart}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <XAxis dataKey="metric" tick={{ fontSize: 11, fill: "#94a3b8" }} />
+                    <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#94a3b8" }} />
+                    <Tooltip />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Bar dataKey="OpenCV" fill="#f59e0b" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                    <Bar dataKey="YOLO11n" fill="#10b981" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              {reg103026?.available && reg103026.results && (
+                <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] text-[11px] text-muted space-y-1">
+                  <div className="font-semibold text-[var(--text-primary)]">
+                    Multi-Vehicle Regression ({reg103026.image})
+                  </div>
+                  <p>
+                    • OpenCV Contour: {reg103026.results.opencv_contour?.num_detections ?? 0} detections (includes taillight/window false positives)
+                  </p>
+                  <p className="text-emerald-300">
+                    • Fine-Tuned YOLO11n: {reg103026.results.yolo_plate?.num_detections ?? 0} detections (center, left &amp; foreground plates only; zero taillight/bodywork FPs)
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -404,6 +404,7 @@ def validate_indian_plate(
     )
     manual_review_required = (
         not is_format_match
+        or len(cleaned) < 6
         or len(uncertain) > 0
         or (overall_confidence is not None and overall_confidence < 70.0)
     )
